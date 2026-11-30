@@ -6,18 +6,17 @@
    ========================================================================== */
 
 .tabs-sistema {
+    // El espacio alrededor es blanco (no el fondo de página)
     width: auto;
-    // Espacio arriba y a los lados; luego se apoya en el contenido de abajo
-    margin: 1.4rem 1.6rem 0;
-    background-color: #a9d9ee;
-    border-bottom: 1px solid #8fcbe4;
-    border-radius: 10px 10px 0 0;
-    overflow: hidden;
+    padding: 1.4rem 1.6rem 0;
+    background-color: #ffffff;
 
     &__inner {
         display: flex;
         align-items: stretch;
         min-height: 34px;
+        background-color: #3bc9ea;
+        border-radius: 10px 10px 0 0;
         overflow-x: auto;
     }
 
@@ -31,7 +30,7 @@
         font-family: var.$font-main;
         font-size: 1.15rem;
         font-weight: var.$fw-medium;
-        color: #2b3a55;
+        color: #ffffff;
         white-space: nowrap;
         cursor: pointer;
         transition: background-color 0.15s ease;
@@ -41,12 +40,11 @@
         }
 
         &:hover {
-            background-color: rgba(255, 255, 255, 0.4);
+            background-color: rgba(255, 255, 255, 0.18);
         }
 
         &.is-active {
-            background-color: #ffffff;
-            color: var.$color-brand-blue;
+            background-color: #1fa8cb;
             font-weight: var.$fw-bold;
         }
     }
