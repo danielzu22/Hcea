@@ -18,7 +18,7 @@
         max-width: 100%;
         align-items: stretch;
         min-height: 34px;
-        background-color: #3bc9ea;
+        background-color: #159fdb;
         border-radius: 10px 10px 0 0;
         overflow-x: auto;
     }
@@ -47,7 +47,7 @@
         }
 
         &.is-active {
-            background-color: #1fa8cb;
+            background-color: #0d7cb0;
             font-weight: var.$fw-bold;
         }
     }
