@@ -6,22 +6,27 @@
    ========================================================================== */
 
 .tabs-sistema {
-    width: 100%;
+    width: auto;
+    // Espacio arriba y a los lados; luego se apoya en el contenido de abajo
+    margin: 1.4rem 1.6rem 0;
     background-color: #a9d9ee;
     border-bottom: 1px solid #8fcbe4;
-    overflow-x: auto;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
 
     &__inner {
         display: flex;
         align-items: stretch;
         min-height: 34px;
+        overflow-x: auto;
     }
 
     &__tab {
         flex: 0 0 auto;
         padding: 0.6rem 1.4rem;
         border: none;
-        border-right: 1px solid rgba(0, 60, 165, 0.15);
+        // Separación entre botones: línea blanca
+        border-right: 1px solid #ffffff;
         background-color: transparent;
         font-family: var.$font-main;
         font-size: 1.15rem;
@@ -30,6 +35,10 @@
         white-space: nowrap;
         cursor: pointer;
         transition: background-color 0.15s ease;
+
+        &:last-child {
+            border-right: none;
+        }
 
         &:hover {
             background-color: rgba(255, 255, 255, 0.4);
