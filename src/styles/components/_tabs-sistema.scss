@@ -12,7 +12,10 @@
     background-color: #ffffff;
 
     &__inner {
-        display: flex;
+        // La barra celeste se ajusta al contenido: termina en el último tab
+        display: inline-flex;
+        width: fit-content;
+        max-width: 100%;
         align-items: stretch;
         min-height: 34px;
         background-color: #3bc9ea;
