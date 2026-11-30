@@ -2,84 +2,108 @@
 @use "../abstracts/mixins" as mix;
 
 /* ==========================================================================
-   BLOCK: Patient Banner
+   BLOCK: Cabezal (HOSPITAL DEL CERRO · fecha · accesos rápidos)
    ========================================================================== */
 
 .patient-banner {
     width: 100%;
     background-color: #ffffff;
-    padding: 2rem 0;
+    padding: 1.6rem 0;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     margin-bottom: 40px;
 
     &__inner {
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        justify-content: center;
+        gap: 4rem;
+        flex-wrap: wrap;
 
         @include mix.responsive(var.$bp_sm) {
             flex-direction: column;
             gap: var.$gp-m;
-            align-items: center;
         }
     }
 
     &__info {
         display: flex;
-        flex-grow: 1;
-        justify-content: center;
         align-items: center;
-        gap: var.$gp-m;
+        gap: 3rem;
         flex-wrap: wrap;
+
+        @include mix.responsive(var.$bp_sm) {
+            justify-content: center;
+            gap: var.$gp-m;
+        }
     }
 
-    &__icon {
-        width: 45px;
-        height: auto;
-    }
-
-    &__name {
+    &__hospital {
         font-family: var.$font-main;
-        font-weight: var.$fw-bold;
-        color: var.$color-text;
-        text-transform: uppercase;
-        font-size: 1.8rem;
+        font-weight: var.$fw-semibold;
+        color: #333333;
+        font-size: 2rem;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
     }
 
-    &__data {
+    &__fecha {
         font-family: var.$font-main;
         font-weight: var.$fw-regular;
-        color: var.$color-text;
-        font-size: 1.8rem;
-
-        &::before {
-            content: "•";
-            margin-right: var.$gp-s;
-            color: var.$gray-400;
-        }
+        color: #555555;
+        font-size: 1.7rem;
+        white-space: nowrap;
     }
 
     &__actions {
         display: flex;
         align-items: center;
-        gap: var.$gp-m;
+        gap: 2.4rem;
+
+        @include mix.responsive(var.$bp_sm) {
+            gap: var.$gp-m;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
     }
 
-    &__action {
+    &__accion {
         display: flex;
         align-items: center;
-        justify-content: center;
-        padding: var.$gp-s;
+        gap: 0.9rem;
+        padding: 0.4rem 0.6rem;
+        border: none;
+        background: transparent;
         border-radius: var.$br-md;
+        cursor: pointer;
+        text-align: left;
         transition: background-color 0.2s ease;
-
-        img {
-            width: 45px;
-            height: auto;
-        }
 
         &:hover {
             background-color: var.$gray-100;
         }
+    }
+
+    &__accion-icono {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #1e9bd7;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+            display: block;
+        }
+    }
+
+    &__accion-label {
+        font-family: var.$font-main;
+        font-size: 1.3rem;
+        color: #333333;
+        line-height: 1.2;
+        max-width: 9rem;
     }
 }

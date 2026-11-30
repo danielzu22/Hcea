@@ -1,19 +1,17 @@
-import { usarDb } from '../../store/db.js'
 import BotonInicio from '../ui/BotonInicio.jsx'
 import Header from './Header.jsx'
+import TabsSistema from './TabsSistema.jsx'
 import PatientBanner from './PatientBanner.jsx'
 import VerticalMenu from './VerticalMenu.jsx'
 
-// Armazón de la aplicación maquetada: header + banner de paciente + menú
-// vertical + contenido. Es el equivalente del AppLayout de cortex.
+// Armazón de la aplicación maquetada: header + pestañas del sistema + cabezal
+// (hospital/fecha/accesos) + menú vertical + contenido.
 export default function SampleShell({ children }) {
-  const db = usarDb()
-  const paciente = db.pacientes[0]
-
   return (
     <>
       <Header />
-      <PatientBanner paciente={paciente} />
+      <TabsSistema />
+      <PatientBanner />
       <section className="main-section">
         <div className="container">
           <div className="main-layout">

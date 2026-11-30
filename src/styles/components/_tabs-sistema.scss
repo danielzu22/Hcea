@@ -1,0 +1,44 @@
+@use "../abstracts/variables" as var;
+@use "../abstracts/mixins" as mix;
+
+/* ==========================================================================
+   BLOCK: Tabs del sistema (barra superior, sólo estética)
+   ========================================================================== */
+
+.tabs-sistema {
+    width: 100%;
+    background-color: #a9d9ee;
+    border-bottom: 1px solid #8fcbe4;
+    overflow-x: auto;
+
+    &__inner {
+        display: flex;
+        align-items: stretch;
+        min-height: 34px;
+    }
+
+    &__tab {
+        flex: 0 0 auto;
+        padding: 0.6rem 1.4rem;
+        border: none;
+        border-right: 1px solid rgba(0, 60, 165, 0.15);
+        background-color: transparent;
+        font-family: var.$font-main;
+        font-size: 1.15rem;
+        font-weight: var.$fw-medium;
+        color: #2b3a55;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        &.is-active {
+            background-color: #ffffff;
+            color: var.$color-brand-blue;
+            font-weight: var.$fw-bold;
+        }
+    }
+}
