@@ -6,10 +6,10 @@
    ========================================================================== */
 
 .tabs-sistema {
-    // El espacio alrededor es blanco (no el fondo de página)
+    // El espacio alrededor usa el gris-azulado de fondo (no blanco)
     width: auto;
     padding: 1.4rem 1.6rem 0;
-    background-color: #ffffff;
+    background-color: #d1deef;
 
     &__inner {
         // La barra celeste se ajusta al contenido: termina en el último tab
