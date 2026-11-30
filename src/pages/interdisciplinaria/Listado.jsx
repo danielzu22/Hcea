@@ -34,6 +34,9 @@ function FilaConsulta({ consulta, paciente, onAbrirEquipo, onAbrirSeguimiento })
   const firmados = contarFirmados(consulta)
   const total = consulta.participantes.length
   const sinEquipo = !tieneEquipo(consulta)
+  // Si alguien ya inició su registro (o firmó), el equipo queda bloqueado:
+  // cambiarlo perdería el seguimiento en curso.
+  const bloqueado = consulta.participantes.some((p) => p.estado !== 'pendiente')
 
   return (
     <tr>
@@ -70,8 +73,13 @@ function FilaConsulta({ consulta, paciente, onAbrirEquipo, onAbrirSeguimiento })
             <button
               type="button"
               className="action-btn"
-              title="Cambiar equipo"
+              title={
+                bloqueado
+                  ? 'El equipo no se puede cambiar: el seguimiento ya inició'
+                  : 'Cambiar equipo'
+              }
               aria-label={`Cambiar el equipo de la consulta de ${paciente?.nombre ?? ''}`}
+              disabled={bloqueado}
               onClick={() => onAbrirEquipo(consulta.id)}
             >
               <PencilLine size={14} strokeWidth={2} aria-hidden="true" />
