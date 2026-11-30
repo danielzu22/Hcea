@@ -7,6 +7,7 @@ import Select from '../../components/ui/Select.jsx'
 import Pagination from '../../components/ui/Pagination.jsx'
 import ModalEquipoConsulta from '../../components/interdisciplinaria/ModalEquipoConsulta.jsx'
 import ModalSeguimiento from '../../components/interdisciplinaria/ModalSeguimiento.jsx'
+import ModalAsignarEquipoMultiple from '../../components/interdisciplinaria/ModalAsignarEquipoMultiple.jsx'
 import { ESTADOS_CI } from '../../data/catalogos.js'
 import { usarDb } from '../../store/db.js'
 import {
@@ -29,7 +30,14 @@ const POR_PAGINA = 8
 const OPCIONES_ESTADO = [{ value: '', label: 'Todos' }, ...ESTADOS_CI]
 
 // Fila de la consulta: fecha, paciente, equipo y estado.
-function FilaConsulta({ consulta, paciente, onAbrirEquipo, onAbrirSeguimiento }) {
+function FilaConsulta({
+  consulta,
+  paciente,
+  seleccionado,
+  onSeleccionar,
+  onAbrirEquipo,
+  onAbrirSeguimiento,
+}) {
   const general = estadoGeneral(consulta)
   const firmados = contarFirmados(consulta)
   const total = consulta.participantes.length
@@ -40,6 +48,14 @@ function FilaConsulta({ consulta, paciente, onAbrirEquipo, onAbrirSeguimiento })
 
   return (
     <tr>
+      <td className="tabla-consultas__check">
+        <input
+          type="checkbox"
+          checked={seleccionado}
+          onChange={() => onSeleccionar(consulta.id)}
+          aria-label={`Seleccionar la consulta de ${paciente?.nombre ?? ''}`}
+        />
+      </td>
       <td>{fechaDiaMes(consulta.fechaReunion)}</td>
       <td>
         <div className="consulta-paciente">
@@ -128,6 +144,8 @@ export default function InterdisciplinariaListado() {
   const [pagina, setPagina] = useState(1)
   const [modalEquipoId, setModalEquipoId] = useState(null)
   const [modalSeguimientoId, setModalSeguimientoId] = useState(null)
+  const [seleccionados, setSeleccionados] = useState(() => new Set())
+  const [modalMasivo, setModalMasivo] = useState(false)
 
   const pacientes = useMemo(
     () => Object.fromEntries(db.pacientes.map((paciente) => [paciente.id, paciente])),
@@ -162,6 +180,26 @@ export default function InterdisciplinariaListado() {
   const paginaActual = Math.min(pagina, totalPaginas)
   const visibles = consultas.slice((paginaActual - 1) * POR_PAGINA, paginaActual * POR_PAGINA)
 
+  // Selección de filas (para asignar el mismo equipo a varias consultas).
+  const todosSeleccionados =
+    visibles.length > 0 && visibles.every((consulta) => seleccionados.has(consulta.id))
+
+  const alternarSeleccion = (id) =>
+    setSeleccionados((previos) => {
+      const copia = new Set(previos)
+      if (copia.has(id)) copia.delete(id)
+      else copia.add(id)
+      return copia
+    })
+
+  const alternarTodos = () =>
+    setSeleccionados(() => {
+      if (todosSeleccionados) return new Set()
+      return new Set(visibles.map((consulta) => consulta.id))
+    })
+
+  const limpiarSeleccion = () => setSeleccionados(new Set())
+
   const cambiarFiltro = (campo, valor) =>
     setBorrador((previo) => ({ ...previo, [campo]: valor }))
 
@@ -169,12 +207,14 @@ export default function InterdisciplinariaListado() {
     evento.preventDefault()
     setFiltros(borrador)
     setPagina(1)
+    limpiarSeleccion()
   }
 
   function limpiar() {
     setBorrador(FILTROS_VACIOS)
     setFiltros(FILTROS_VACIOS)
     setPagina(1)
+    limpiarSeleccion()
   }
 
   return (
@@ -280,16 +320,37 @@ export default function InterdisciplinariaListado() {
           </form>
         </div>
 
-        <p className="text-muted" style={{ fontSize: '1.2rem' }}>
-          {consultas.length === 0
-            ? 'Sin consultas para los filtros aplicados.'
-            : `${consultas.length} consulta${consultas.length === 1 ? '' : 's'} · página ${paginaActual} de ${totalPaginas}`}
-        </p>
+        <div className="consulta-toolbar">
+          <p className="text-muted" style={{ fontSize: '1.2rem' }}>
+            {consultas.length === 0
+              ? 'Sin consultas para los filtros aplicados.'
+              : `${consultas.length} consulta${consultas.length === 1 ? '' : 's'} · página ${paginaActual} de ${totalPaginas}`}
+          </p>
+
+          {seleccionados.size > 0 ? (
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => setModalMasivo(true)}
+            >
+              <Users size={15} strokeWidth={2} aria-hidden="true" />
+              Asignar equipo ({seleccionados.size})
+            </button>
+          ) : null}
+        </div>
 
         <div className="table-container">
           <table className="data-table tabla-consultas">
             <thead>
               <tr>
+                <th className="tabla-consultas__check">
+                  <input
+                    type="checkbox"
+                    checked={todosSeleccionados}
+                    onChange={alternarTodos}
+                    aria-label="Seleccionar todas las consultas de la página"
+                  />
+                </th>
                 <th>FECHA</th>
                 <th>PACIENTE</th>
                 <th>EQUIPO</th>
@@ -299,7 +360,7 @@ export default function InterdisciplinariaListado() {
             <tbody>
               {visibles.length === 0 ? (
                 <tr>
-                  <td colSpan={4}>
+                  <td colSpan={5}>
                     <div className="empty-state">
                       <div className="empty-state__title">Sin consultas para esos filtros</div>
                       <div className="empty-state__hint">
@@ -314,6 +375,8 @@ export default function InterdisciplinariaListado() {
                     key={consulta.id}
                     consulta={consulta}
                     paciente={pacientes[consulta.pacienteId]}
+                    seleccionado={seleccionados.has(consulta.id)}
+                    onSeleccionar={alternarSeleccion}
                     onAbrirEquipo={setModalEquipoId}
                     onAbrirSeguimiento={setModalSeguimientoId}
                   />
@@ -340,6 +403,16 @@ export default function InterdisciplinariaListado() {
         consultaId={modalSeguimientoId}
         onCerrar={() => setModalSeguimientoId(null)}
       />
+
+      {modalMasivo ? (
+        <ModalAsignarEquipoMultiple
+          consultaIds={[...seleccionados]}
+          onCerrar={() => {
+            setModalMasivo(false)
+            limpiarSeleccion()
+          }}
+        />
+      ) : null}
     </SampleShell>
   )
 }
