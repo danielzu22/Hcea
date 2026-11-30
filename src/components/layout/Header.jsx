@@ -7,7 +7,7 @@ export default function Header() {
 
   return (
     <header className="header">
-      <div className="container header__container">
+      <div className="container-fluid header__container">
         <div className="header__brand">
           <Link to="/" className="header__logo" aria-label="Volver al portal de muestras">
             <img src={logo} alt="Logo" />
