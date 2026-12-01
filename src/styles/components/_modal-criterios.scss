@@ -17,6 +17,11 @@
     animation: fadeIn 0.3s ease;
 }
 
+// Un popup abierto por encima de otro popup ya abierto
+.modal-backdrop--superior {
+    z-index: 1100;
+}
+
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }

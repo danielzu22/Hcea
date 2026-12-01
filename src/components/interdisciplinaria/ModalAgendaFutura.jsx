@@ -1,10 +1,13 @@
 import { useState } from 'react'
-import { Check, ChevronLeft, ChevronRight, Pencil, Phone, UserRound, Users, Video, X } from 'lucide-react'
+import { createPortal } from 'react-dom'
+import { Check, ChevronLeft, ChevronRight, Pencil, Phone, UserRound, Users, Video } from 'lucide-react'
 import Modal from '../ui/Modal.jsx'
+import Icon from '../ui/Icon.jsx'
+import ModalEquipoPaciente from './ModalEquipoPaciente.jsx'
 
 // Popup "Próximas agendas": unidades asistenciales, agenda de la semana y los
-// pacientes agendados con su acceso a la consulta interdisciplinaria.
-// Todo es maquetación: los controles no navegan.
+// pacientes agendados. El botón "Equipo" abre, por encima, el popup de
+// asignación de equipo del paciente. Todo es maquetación.
 
 const UNIDADES = [{ id: 'hcerro', nombre: 'HOSPITAL DEL CERRO' }]
 
@@ -39,152 +42,201 @@ const PACIENTES = [
 export default function ModalAgendaFutura({ onCerrar }) {
   const [unidad, setUnidad] = useState(null)
   const [modo, setModo] = useState('presencial')
+  const [pacienteEquipo, setPacienteEquipo] = useState(null)
+  const [equiposPorPaciente, setEquiposPorPaciente] = useState({})
+
+  const pacienteActivo = PACIENTES.find((p) => p.nro === pacienteEquipo)
 
   return (
-    <Modal abierto onCerrar={onCerrar} ariaLabel="Próximas agendas" className="modal-agenda">
-      <div className="modal-agenda__header">
-        <span className="modal-agenda__titulo">Próximas agendas</span>
-        <button type="button" className="modal-agenda__cerrar" aria-label="Cerrar" onClick={onCerrar}>
-          <X size={20} strokeWidth={2.5} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div className="modal-agenda__body">
-        {/* Unidades asistenciales */}
-        <aside className="modal-agenda__unidades">
-          <button type="button" className="modal-agenda__unidades-titulo">
-            Unidades Asistenciales
+    <>
+      <Modal abierto onCerrar={onCerrar} ariaLabel="Próximas agendas" className="modal-criterios modal-agenda">
+        <div className="modal-criterios__header">
+          <div className="modal-criterios__title">Próximas agendas</div>
+          <button type="button" className="modal-criterios__close" aria-label="Cerrar" onClick={onCerrar}>
+            <Icon nombre="Cerrar_bold" alt="Cerrar" />
           </button>
+        </div>
 
-          <ul className="modal-agenda__lista-unidades">
-            {UNIDADES.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  className={`modal-agenda__unidad ${unidad === item.id ? 'is-active' : ''}`}
-                  onClick={() => setUnidad(item.id)}
-                >
-                  <span className="modal-agenda__check" aria-hidden="true">
-                    <Check size={14} strokeWidth={3} />
-                  </span>
-                  {item.nombre}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </aside>
+        <div className="modal-agenda__body">
+          {/* Unidades asistenciales */}
+          <aside className="modal-agenda__unidades">
+            <button type="button" className="modal-agenda__unidades-titulo">
+              Unidades Asistenciales
+            </button>
 
-        {/* Agenda de la semana */}
-        <section className="modal-agenda__semana">
-          <div className="modal-agenda__semana-barra">
-            <button type="button" className="modal-agenda__esta-semana">
-              ESTA SEMANA
-            </button>
-            <button type="button" className="modal-agenda__nav" aria-label="Semana anterior">
-              <ChevronLeft size={18} strokeWidth={2.5} aria-hidden="true" />
-            </button>
-            <span className="modal-agenda__rango">Martes 1 de Diciembre - Domingo 6 de Diciembre</span>
-            <button type="button" className="modal-agenda__nav" aria-label="Semana siguiente">
-              <ChevronRight size={18} strokeWidth={2.5} aria-hidden="true" />
-            </button>
-          </div>
+            <ul className="modal-agenda__lista-unidades">
+              {UNIDADES.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    className={`modal-agenda__unidad ${unidad === item.id ? 'is-active' : ''}`}
+                    onClick={() => setUnidad(item.id)}
+                  >
+                    <span className="modal-agenda__check" aria-hidden="true">
+                      <Check size={14} strokeWidth={3} />
+                    </span>
+                    {item.nombre}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </aside>
 
-          <ul className="modal-agenda__dias">
-            {SEMANA.map((dia) => (
-              <li key={dia.fecha} className="modal-agenda__dia">
-                <div className="modal-agenda__dia-fecha">
-                  <span>{dia.dia}</span>
-                  <span>{dia.fecha}</span>
+          {/* Agenda de la semana */}
+          <section className="modal-agenda__semana">
+            <div className="modal-agenda__semana-barra">
+              <button type="button" className="modal-agenda__esta-semana">
+                ESTA SEMANA
+              </button>
+              <button type="button" className="modal-agenda__nav" aria-label="Semana anterior">
+                <ChevronLeft size={18} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+              <span className="modal-agenda__rango">
+                Martes 1 de Diciembre - Domingo 6 de Diciembre
+              </span>
+              <button type="button" className="modal-agenda__nav" aria-label="Semana siguiente">
+                <ChevronRight size={18} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </div>
+
+            <ul className="modal-agenda__dias">
+              {SEMANA.map((dia) => (
+                <li key={dia.fecha} className="modal-agenda__dia">
+                  <div className="modal-agenda__dia-fecha">
+                    <span>{dia.dia}</span>
+                    <span>{dia.fecha}</span>
+                  </div>
+
+                  {dia.evento ? (
+                    <button
+                      type="button"
+                      className="modal-agenda__evento"
+                      onClick={() => setUnidad('hcerro')}
+                    >
+                      <div className="modal-agenda__evento-info">
+                        <span className="modal-agenda__evento-titulo">HOSPITAL DEL CERRO</span>
+                        <span className="modal-agenda__evento-sub">SERVICIO DE MEDICINA GENERAL</span>
+                      </div>
+                      <span className="modal-agenda__evento-hora">11:24 hs</span>
+                      <div className="modal-agenda__evento-tipo">
+                        <span>PACIENTES</span>
+                        <span className="modal-agenda__badge">10</span>
+                      </div>
+                    </button>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Pacientes agendados */}
+          <section className="modal-agenda__usuarios">
+            {unidad ? (
+              <>
+                <div className="modal-agenda__modos">
+                  {MODOS.map(({ id, Icono, label }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className={`modal-agenda__modo ${modo === id ? 'is-active' : ''}`}
+                      onClick={() => setModo(id)}
+                    >
+                      <Icono size={15} strokeWidth={2} aria-hidden="true" />
+                      {label}
+                    </button>
+                  ))}
                 </div>
 
-                {dia.evento ? (
-                  <button
-                    type="button"
-                    className="modal-agenda__evento"
-                    onClick={() => setUnidad('hcerro')}
-                  >
-                    <div className="modal-agenda__evento-info">
-                      <span className="modal-agenda__evento-titulo">HOSPITAL DEL CERRO</span>
-                      <span className="modal-agenda__evento-sub">SERVICIO DE MEDICINA GENERAL</span>
-                    </div>
-                    <span className="modal-agenda__evento-hora">11:24 hs</span>
-                    <div className="modal-agenda__evento-tipo">
-                      <span>PACIENTES</span>
-                      <span className="modal-agenda__badge">10</span>
-                    </div>
-                  </button>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </section>
+                <div className="modal-agenda__usuarios-head">
+                  <span>Martes 01/12</span>
+                  <span>11:24 hs</span>
+                </div>
 
-        {/* Pacientes agendados */}
-        <section className="modal-agenda__usuarios">
-          {unidad ? (
-            <>
-              <div className="modal-agenda__modos">
-                {MODOS.map(({ id, Icono, label }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className={`modal-agenda__modo ${modo === id ? 'is-active' : ''}`}
-                    onClick={() => setModo(id)}
-                  >
-                    <Icono size={15} strokeWidth={2} aria-hidden="true" />
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="modal-agenda__usuarios-head">
-                <span>Martes 01/12</span>
-                <span>11:24 hs</span>
-              </div>
-
-              <div className="modal-agenda__tabla-wrap">
-                <table className="modal-agenda__tabla">
-                  <thead>
-                    <tr>
-                      <th aria-label="Editar"></th>
-                      <th>Nro</th>
-                      <th>Nombre</th>
-                      <th>Documento</th>
-                      <th>Edad</th>
-                      <th>Sexo</th>
-                      <th>Modo</th>
-                      <th>Interdisciplinaria</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {PACIENTES.map((paciente) => (
-                      <tr key={paciente.nro}>
-                        <td className="modal-agenda__lapiz">
-                          <Pencil size={14} strokeWidth={2} aria-hidden="true" />
-                        </td>
-                        <td>{paciente.nro}</td>
-                        <td>{paciente.nombre}</td>
-                        <td>{paciente.documento}</td>
-                        <td>{paciente.edad}</td>
-                        <td>{paciente.sexo}</td>
-                        <td className="modal-agenda__modo-icono">
-                          <UserRound size={16} strokeWidth={2} aria-hidden="true" />
-                        </td>
-                        <td>
-                          <button type="button" className="btn btn--outline tabla-accion">
-                            <Users size={14} strokeWidth={2} aria-hidden="true" />
-                            Equipo
-                          </button>
-                        </td>
+                <div className="modal-agenda__tabla-wrap">
+                  <table className="modal-agenda__tabla">
+                    <thead>
+                      <tr>
+                        <th aria-label="Editar"></th>
+                        <th>Nro</th>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Edad</th>
+                        <th>Sexo</th>
+                        <th>Modo</th>
+                        <th>Interdisciplinaria</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          ) : null}
-        </section>
-      </div>
-    </Modal>
+                    </thead>
+                    <tbody>
+                      {PACIENTES.map((paciente) => (
+                        <tr key={paciente.nro}>
+                          <td className="modal-agenda__lapiz">
+                            <Pencil size={14} strokeWidth={2} aria-hidden="true" />
+                          </td>
+                          <td>{paciente.nro}</td>
+                          <td>{paciente.nombre}</td>
+                          <td>{paciente.documento}</td>
+                          <td>{paciente.edad}</td>
+                          <td>{paciente.sexo}</td>
+                          <td className="modal-agenda__modo-icono">
+                            <UserRound size={16} strokeWidth={2} aria-hidden="true" />
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              className="btn btn--outline tabla-accion"
+                              onClick={() => setPacienteEquipo(paciente.nro)}
+                            >
+                              <Users size={14} strokeWidth={2} aria-hidden="true" />
+                              Equipo
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            ) : null}
+          </section>
+        </div>
+
+        <div className="modal-criterios__footer">
+          <span />
+          <div className="modal-criterios__actions">
+            <button
+              type="button"
+              className="modal-criterios__btn modal-criterios__btn--confirm"
+              onClick={onCerrar}
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </Modal>
+
+      {pacienteActivo
+        ? createPortal(
+            <ModalEquipoPaciente
+              paciente={pacienteActivo}
+              equipoActual={equiposPorPaciente[pacienteActivo.nro] ?? null}
+              onAsignar={(equipo) =>
+                setEquiposPorPaciente((previos) => ({
+                  ...previos,
+                  [pacienteActivo.nro]: equipo,
+                }))
+              }
+              onQuitar={() =>
+                setEquiposPorPaciente((previos) => {
+                  const copia = { ...previos }
+                  delete copia[pacienteActivo.nro]
+                  return copia
+                })
+              }
+              onCerrar={() => setPacienteEquipo(null)}
+            />,
+            document.body,
+          )
+        : null}
+    </>
   )
 }

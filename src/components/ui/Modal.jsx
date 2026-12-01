@@ -7,6 +7,7 @@ export default function Modal({
   onCerrar,
   children,
   className = 'modal-criterios',
+  backdropClassName = '',
   ariaLabel,
 }) {
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function Modal({
 
   return (
     <div
-      className="modal-backdrop"
+      className={`modal-backdrop ${backdropClassName}`.trim()}
       onMouseDown={(evento) => {
         if (evento.target === evento.currentTarget) onCerrar()
       }}
