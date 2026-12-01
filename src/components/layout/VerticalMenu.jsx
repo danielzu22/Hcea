@@ -13,7 +13,7 @@ import {
 // "Interdisciplinaria" tienen pantalla en esta maqueta; el resto son
 // marcadores visuales (no navegan).
 const SECCIONES = [
-  { texto: 'Agenda del día', Icono: CalendarDays },
+  { texto: 'Agenda del día', Icono: CalendarDays, ruta: '/agenda' },
   { texto: 'Interdisciplinaria', Icono: Users, ruta: '/interdisciplinaria' },
   { texto: 'Acceso a HC', Icono: ClipboardList, ruta: '/interconsultas' },
   { texto: 'Actividad domiciliaria', Icono: MapPinHouse },

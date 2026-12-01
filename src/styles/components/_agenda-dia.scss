@@ -1,0 +1,173 @@
+@use "../abstracts/variables" as var;
+@use "../abstracts/mixins" as mix;
+
+/* ==========================================================================
+   BLOCK: Agenda del día
+   ========================================================================== */
+
+.agenda-dia {
+    &__barra {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.6rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.6rem;
+    }
+
+    // Los contadores quedan alineados a la derecha, junto al buscador
+    &__stats {
+        margin-left: auto;
+    }
+
+    &__filtros {
+        display: flex;
+        align-items: flex-end;
+        gap: 1rem;
+        flex-wrap: wrap;
+        flex: 0 0 auto;
+        // El reset global pone width:100% a los form; acá debe medir su contenido
+        width: auto;
+    }
+
+    &__campo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        font-family: var.$font-main;
+        font-size: 1.2rem;
+        color: var.$color-text;
+
+        input {
+            width: 24rem;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-family: var.$font-main;
+            font-size: 1.3rem;
+            color: var.$color-text;
+
+            &::placeholder {
+                color: #adb5bd;
+            }
+        }
+
+        .custom-select-wrapper {
+            width: 16rem;
+        }
+    }
+
+    &__buscar {
+        gap: 0.6rem;
+        height: 34px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    &__stats {
+        display: flex;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+
+    &__tabla-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    &__tabla {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: var.$font-main;
+
+        th {
+            background-color: #7fd1ea;
+            color: #ffffff;
+            padding: 0.6rem 0.5rem;
+            font-size: 1.05rem;
+            font-weight: var.$fw-bold;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.55rem 0.5rem;
+            font-size: 1.05rem;
+            color: #333333;
+            border-bottom: 1px solid #e6f2fa;
+            white-space: nowrap;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #eaf6fd;
+        }
+
+        tbody tr:hover {
+            background-color: #d9eefb;
+        }
+    }
+
+    &__icono,
+    &__estado {
+        width: 34px;
+        text-align: center;
+        color: #ef8f00;
+
+        svg {
+            display: inline-block;
+            vertical-align: middle;
+        }
+    }
+}
+
+/* ---------- Contadores (Pendientes / Firmados / Inasistencias) ---------- */
+.agenda-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+
+    &__icono {
+        position: relative;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+
+        &--naranja {
+            background-color: #f5a623;
+        }
+
+        &--gris {
+            background-color: #b9c0c7;
+        }
+    }
+
+    &__badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+        border-radius: 9px;
+        background-color: #333333;
+        color: #ffffff;
+        font-family: var.$font-main;
+        font-size: 1rem;
+        font-weight: var.$fw-bold;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__label {
+        font-family: var.$font-main;
+        font-size: 1.1rem;
+        color: #333333;
+        white-space: nowrap;
+    }
+}
