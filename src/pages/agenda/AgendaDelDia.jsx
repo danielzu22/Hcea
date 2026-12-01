@@ -119,9 +119,9 @@ export default function AgendaDelDia() {
                           ? 'agenda-dia__interd-icono--on'
                           : 'agenda-dia__interd-icono--off'
                       }`}
-                      data-tooltip={fila.equipo ? undefined : 'Sin equipo asignado'}
-                      tabIndex={fila.equipo ? undefined : 0}
-                      aria-label={fila.equipo ? undefined : 'Sin equipo asignado'}
+                      data-tooltip={fila.equipo ? `Equipo: ${fila.equipo}` : undefined}
+                      tabIndex={fila.equipo ? 0 : undefined}
+                      aria-label={fila.equipo ? `Equipo: ${fila.equipo}` : undefined}
                     >
                       <Users size={18} strokeWidth={2} aria-hidden="true" />
                     </span>
