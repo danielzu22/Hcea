@@ -340,12 +340,29 @@
             background-color: #f7faff;
         }
 
-        // Botón "Equipo" compacto dentro de la tabla
+        // Botón "Equipo" compacto dentro de la tabla, en violeta como los
+        // iconos de interdisciplinaria de la Agenda del Día
         .tabla-accion {
             height: 24px;
             padding: 0 0.6rem;
             gap: 0.35rem;
             font-size: 1.05rem;
+            border-color: #7c6ce8;
+            color: #7c6ce8;
+
+            svg {
+                color: #7c6ce8;
+            }
+
+            &:hover {
+                background-color: #7c6ce8;
+                border-color: #7c6ce8;
+                color: #ffffff;
+
+                svg {
+                    color: #ffffff;
+                }
+            }
         }
     }
 
