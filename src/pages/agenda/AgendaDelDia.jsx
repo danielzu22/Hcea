@@ -113,13 +113,18 @@ export default function AgendaDelDia() {
                   <td>{fila.edad}</td>
                   <td>SERVICIO DE MEDICINA GENERAL</td>
                   <td className="agenda-dia__interd">
-                    <Users
-                      size={18}
-                      strokeWidth={2}
-                      className={fila.equipo ? 'agenda-dia__interd--on' : 'agenda-dia__interd--off'}
-                      title={fila.equipo ? `Equipo: ${fila.equipo}` : 'Sin equipo asignado'}
+                    <span
+                      className={`agenda-dia__interd-icono ${
+                        fila.equipo
+                          ? 'agenda-dia__interd-icono--on'
+                          : 'agenda-dia__interd-icono--off'
+                      }`}
+                      data-tooltip={fila.equipo ? `Equipo: ${fila.equipo}` : 'Sin equipo asignado'}
+                      tabIndex={0}
                       aria-label={fila.equipo ? `Equipo: ${fila.equipo}` : 'Sin equipo asignado'}
-                    />
+                    >
+                      <Users size={18} strokeWidth={2} aria-hidden="true" />
+                    </span>
                   </td>
                   <td className="agenda-dia__estado">
                     <img src={iconoPendiente} alt="Pendiente" />

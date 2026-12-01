@@ -121,21 +121,55 @@
         }
     }
 
-    // Columna Interdisciplinaria: verde si tiene equipo, gris claro si no
+    // Columna Interdisciplinaria: violeta si tiene equipo, gris claro si no
     &__interd {
         text-align: center;
+    }
+
+    &__interd-icono {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        cursor: default;
+        outline: none;
 
         svg {
-            display: inline-block;
-            vertical-align: middle;
+            display: block;
         }
 
         &--on {
-            color: #2e7d32;
+            color: #7c6ce8;
         }
 
         &--off {
             color: #c5cdd5;
+        }
+
+        // Tooltip propio (el nativo del navegador no se veía)
+        &::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            top: 50%;
+            right: calc(100% + 10px);
+            transform: translateY(-50%);
+            padding: 0.4rem 0.9rem;
+            border-radius: 4px;
+            background-color: #333333;
+            color: #ffffff;
+            font-family: var.$font-main;
+            font-size: 1.15rem;
+            font-weight: var.$fw-regular;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        &:hover::after,
+        &:focus::after {
+            opacity: 1;
+            visibility: visible;
         }
     }
 }
