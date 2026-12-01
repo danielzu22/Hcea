@@ -145,8 +145,9 @@
             color: #c5cdd5;
         }
 
-        // Tooltip propio (el nativo del navegador no se veía)
-        &::after {
+        // Tooltip propio, sólo cuando hay atributo data-tooltip
+        // (los pacientes con equipo asignado no muestran tooltip)
+        &[data-tooltip]::after {
             content: attr(data-tooltip);
             position: absolute;
             top: 50%;
@@ -166,8 +167,8 @@
             z-index: 30;
         }
 
-        &:hover::after,
-        &:focus::after {
+        &[data-tooltip]:hover::after,
+        &[data-tooltip]:focus::after {
             opacity: 1;
             visibility: visible;
         }
