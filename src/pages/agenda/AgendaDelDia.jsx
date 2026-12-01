@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Search, Users, UserRound } from 'lucide-react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import Select from '../../components/ui/Select.jsx'
+import iconoCancel from '../../assets/images/cancel-25.png'
+import iconoPendiente from '../../assets/images/pendiente-grid.png'
 
 // Agenda del día: patients agendados para la jornada, con buscador y contadores.
 // Es maquetación: los datos son de ejemplo y los controles no navegan.
@@ -13,16 +15,16 @@ const OPCIONES_INICIO = [
 ]
 
 const FILAS = [
-  { nro: '01', paciente: 'PINTOS PAULA', tipo: 'OTR', documento: '', edad: '30 AÑOS' },
-  { nro: '02', paciente: 'TESTING SOFIA', tipo: 'CI', documento: '5.815.654-8', edad: '26 AÑOS' },
-  { nro: '03', paciente: 'TESTING ANAHÍ', tipo: 'CI', documento: '6.199.498-1', edad: '10 AÑOS' },
-  { nro: '04', paciente: 'TESTING BAIRO', tipo: 'CI', documento: '6.234.583-2', edad: '56 AÑOS' },
-  { nro: '05', paciente: 'CARMONA AGUSTIN', tipo: 'CI', documento: '5.955.779-5', edad: '14 AÑOS' },
-  { nro: '06', paciente: 'TESTING ALEJANDRO', tipo: 'CI', documento: '5.191.122-2', edad: '33 AÑOS' },
-  { nro: '07', paciente: 'TESTING PATRICIO', tipo: 'CI', documento: '3.338.387-7', edad: '48 AÑOS' },
-  { nro: '08', paciente: 'MAIDANA ALEJANDRO', tipo: 'CI', documento: '3.576.386-5', edad: '50 AÑOS' },
-  { nro: '09', paciente: 'TESTING DOMINGA', tipo: 'CI', documento: '4.135.792-7', edad: '101 AÑOS' },
-  { nro: '10', paciente: 'ANTUNEZ MARIA', tipo: 'CI', documento: '3.042.422-0', edad: '82 AÑOS' },
+  { nro: '01', paciente: 'PINTOS PAULA', tipo: 'OTR', documento: '', edad: '30 AÑOS', equipo: 'Primera infancia' },
+  { nro: '02', paciente: 'TESTING SOFIA', tipo: 'CI', documento: '5.815.654-8', edad: '26 AÑOS', equipo: null },
+  { nro: '03', paciente: 'TESTING ANAHÍ', tipo: 'CI', documento: '6.199.498-1', edad: '10 AÑOS', equipo: 'Salud mental y familia' },
+  { nro: '04', paciente: 'TESTING BAIRO', tipo: 'CI', documento: '6.234.583-2', edad: '56 AÑOS', equipo: null },
+  { nro: '05', paciente: 'CARMONA AGUSTIN', tipo: 'CI', documento: '5.955.779-5', edad: '14 AÑOS', equipo: null },
+  { nro: '06', paciente: 'TESTING ALEJANDRO', tipo: 'CI', documento: '5.191.122-2', edad: '33 AÑOS', equipo: null },
+  { nro: '07', paciente: 'TESTING PATRICIO', tipo: 'CI', documento: '3.338.387-7', edad: '48 AÑOS', equipo: 'Embarazo, parto y puerperio' },
+  { nro: '08', paciente: 'MAIDANA ALEJANDRO', tipo: 'CI', documento: '3.576.386-5', edad: '50 AÑOS', equipo: null },
+  { nro: '09', paciente: 'TESTING DOMINGA', tipo: 'CI', documento: '4.135.792-7', edad: '101 AÑOS', equipo: null },
+  { nro: '10', paciente: 'ANTUNEZ MARIA', tipo: 'CI', documento: '3.042.422-0', edad: '82 AÑOS', equipo: null },
 ]
 
 const STATS = [
@@ -92,6 +94,7 @@ export default function AgendaDelDia() {
                 <th>Documento</th>
                 <th>Edad</th>
                 <th>Servicio</th>
+                <th>Interdisciplinaria</th>
                 <th>Estado</th>
               </tr>
             </thead>
@@ -99,7 +102,7 @@ export default function AgendaDelDia() {
               {FILAS.map((fila) => (
                 <tr key={fila.nro}>
                   <td className="agenda-dia__icono">
-                    <Users size={16} strokeWidth={2} aria-hidden="true" />
+                    <img src={iconoCancel} alt="" aria-hidden="true" />
                   </td>
                   <td>CONSULTA</td>
                   <td>11:24</td>
@@ -109,8 +112,17 @@ export default function AgendaDelDia() {
                   <td>{fila.documento}</td>
                   <td>{fila.edad}</td>
                   <td>SERVICIO DE MEDICINA GENERAL</td>
+                  <td className="agenda-dia__interd">
+                    <Users
+                      size={18}
+                      strokeWidth={2}
+                      className={fila.equipo ? 'agenda-dia__interd--on' : 'agenda-dia__interd--off'}
+                      title={fila.equipo ? `Equipo: ${fila.equipo}` : 'Sin equipo asignado'}
+                      aria-label={fila.equipo ? `Equipo: ${fila.equipo}` : 'Sin equipo asignado'}
+                    />
+                  </td>
                   <td className="agenda-dia__estado">
-                    <Users size={16} strokeWidth={2} aria-hidden="true" />
+                    <img src={iconoPendiente} alt="Pendiente" />
                   </td>
                 </tr>
               ))}

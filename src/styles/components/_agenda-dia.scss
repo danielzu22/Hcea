@@ -83,16 +83,16 @@
         th {
             background-color: #7fd1ea;
             color: #ffffff;
-            padding: 0.6rem 0.5rem;
-            font-size: 1.05rem;
+            padding: 0.65rem 0.5rem;
+            font-size: 1.15rem;
             font-weight: var.$fw-bold;
             text-align: center;
             white-space: nowrap;
         }
 
         td {
-            padding: 0.55rem 0.5rem;
-            font-size: 1.05rem;
+            padding: 0.6rem 0.5rem;
+            font-size: 1.2rem;
             color: #333333;
             border-bottom: 1px solid #e6f2fa;
             white-space: nowrap;
@@ -111,11 +111,31 @@
     &__estado {
         width: 34px;
         text-align: center;
-        color: #ef8f00;
+
+        img {
+            display: inline-block;
+            vertical-align: middle;
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+    }
+
+    // Columna Interdisciplinaria: verde si tiene equipo, gris claro si no
+    &__interd {
+        text-align: center;
 
         svg {
             display: inline-block;
             vertical-align: middle;
+        }
+
+        &--on {
+            color: #2e7d32;
+        }
+
+        &--off {
+            color: #c5cdd5;
         }
     }
 }
