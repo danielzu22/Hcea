@@ -4,7 +4,8 @@ import SampleShell from '../../components/layout/SampleShell.jsx'
 import Select from '../../components/ui/Select.jsx'
 import CeldaEquipo from '../../components/interdisciplinaria/CeldaEquipo.jsx'
 import ModalEquipoConsulta from '../../components/interdisciplinaria/ModalEquipoConsulta.jsx'
-import { usarDb } from '../../store/db.js'
+import { actualizar, usarDb } from '../../store/db.js'
+import { crearConsulta } from '../../store/interdisciplinaria.js'
 import iconoCancel from '../../assets/images/cancel-25.png'
 import iconoPendiente from '../../assets/images/pendiente-grid.png'
 
@@ -58,6 +59,49 @@ export default function AgendaDelDia() {
     if (!registrado) return
     consultaPorPaciente.set(normalizarNombre(registrado.nombre), consulta)
   })
+
+  // Deja asignar equipo a cualquier fila: si el paciente todavía no tiene
+  // consulta interdisciplinaria, la crea en el momento.
+  function abrirEquipo(fila, consulta) {
+    if (consulta) {
+      setModalEquipoId(consulta.id)
+      return
+    }
+
+    const clave = normalizarNombre(fila.paciente)
+    let registrado = db.pacientes.find(
+      (item) => normalizarNombre(item.nombre) === clave,
+    )
+
+    if (!registrado) {
+      const nuevoId = `pac-${Date.now()}`
+      actualizar((estado) => ({
+        ...estado,
+        pacientes: [
+          ...estado.pacientes,
+          {
+            id: nuevoId,
+            nombre: fila.paciente,
+            ci: fila.documento,
+            edad: Number.parseInt(fila.edad, 10) || 0,
+            sexo: '',
+            fechaNacimiento: '',
+          },
+        ],
+      }))
+      registrado = { id: nuevoId }
+    }
+
+    const id = crearConsulta({
+      pacienteId: registrado.id,
+      motivo: 'Valoración interdisciplinaria',
+      fechaReunion: '2026-11-30',
+    })
+    setModalEquipoId(id)
+  }
+
+  // Objeto vacío para mostrar el botón "Sin equipo · Asignar" cuando falta.
+  const SIN_CONSULTA = { id: null, participantes: [], equipoAsignadoNombre: null }
 
   return (
     <SampleShell>
@@ -137,13 +181,11 @@ export default function AgendaDelDia() {
                     <td>{fila.edad}</td>
                     <td>SERVICIO DE MEDICINA GENERAL</td>
                     <td className="agenda-dia__interd">
-                      {consulta ? (
-                        <CeldaEquipo
-                          consulta={consulta}
-                          nombrePaciente={fila.paciente}
-                          onAbrirEquipo={setModalEquipoId}
-                        />
-                      ) : null}
+                      <CeldaEquipo
+                        consulta={consulta ?? SIN_CONSULTA}
+                        nombrePaciente={fila.paciente}
+                        onAbrirEquipo={() => abrirEquipo(fila, consulta)}
+                      />
                     </td>
                     <td className="agenda-dia__estado">
                       <img src={iconoPendiente} alt="Pendiente" />

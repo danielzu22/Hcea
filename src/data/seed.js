@@ -2,7 +2,7 @@
 // (o al que vuelve con "Restablecer datos de ejemplo").
 import { USUARIO_ACTUAL } from './catalogos.js'
 
-export const VERSION_DB = 11
+export const VERSION_DB = 12
 
 export const PACIENTES = [
   {
