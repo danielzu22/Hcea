@@ -2,7 +2,7 @@
 // (o al que vuelve con "Restablecer datos de ejemplo").
 import { USUARIO_ACTUAL } from './catalogos.js'
 
-export const VERSION_DB = 10
+export const VERSION_DB = 11
 
 export const PACIENTES = [
   {
@@ -44,6 +44,54 @@ export const PACIENTES = [
     edad: 56,
     sexo: 'Masculino',
     fechaNacimiento: '1970-06-21',
+  },
+  {
+    id: 'pac-6',
+    nombre: 'CARMONA AGUSTIN',
+    ci: '5.955.779-5',
+    edad: 14,
+    sexo: 'Masculino',
+    fechaNacimiento: '2012-04-02',
+  },
+  {
+    id: 'pac-7',
+    nombre: 'TESTING ALEJANDRO',
+    ci: '5.191.122-2',
+    edad: 33,
+    sexo: 'Masculino',
+    fechaNacimiento: '1993-09-17',
+  },
+  {
+    id: 'pac-8',
+    nombre: 'TESTING PATRICIO',
+    ci: '3.338.387-7',
+    edad: 48,
+    sexo: 'Masculino',
+    fechaNacimiento: '1978-01-28',
+  },
+  {
+    id: 'pac-9',
+    nombre: 'MAIDANA ALEJANDRO',
+    ci: '3.576.386-5',
+    edad: 50,
+    sexo: 'Masculino',
+    fechaNacimiento: '1976-11-05',
+  },
+  {
+    id: 'pac-10',
+    nombre: 'TESTING DOMINGA',
+    ci: '4.135.792-7',
+    edad: 101,
+    sexo: 'Femenino',
+    fechaNacimiento: '1925-06-30',
+  },
+  {
+    id: 'pac-11',
+    nombre: 'ANTUNEZ MARIA',
+    ci: '3.042.422-0',
+    edad: 82,
+    sexo: 'Femenino',
+    fechaNacimiento: '1944-03-12',
   },
 ]
 
@@ -321,14 +369,27 @@ export const CONSULTAS_INTERDISCIPLINARIAS_SEED = [
     id: 'ci-3',
     pacienteId: 'pac-4',
     motivo: 'Acompa\u00f1amiento interdisciplinario del parto',
-    equipoAsignadoId: null,
-    equipoAsignadoNombre: null,
-    disciplinas: [],
+    equipoAsignadoId: 'eq-2',
+    equipoAsignadoNombre: 'Salud mental y familia',
+    disciplinas: ['S. Mental', 'Medicina fam.', 'Psicolog\u00eda'],
     convocante: 'BURGUE\u00d1O FERNANDO',
     fechaReunion: '2026-09-22',
     prioridad: 'baja',
-    observaciones: 'Falta armar el equipo con las disciplinas que acompa\u00f1an el parto.',
-    participantes: [],
+    observaciones: '',
+    participantes: [
+      {
+        id: 'cp-10', nombre: 'Valentina Correa', disciplina: 'S. Mental', estado: 'pendiente',
+        inicioEn: null, firmadoEn: null,
+      },
+      {
+        id: 'cp-11', nombre: 'Luc\u00eda N\u00fa\u00f1ez', disciplina: 'Medicina fam.', estado: 'pendiente',
+        inicioEn: null, firmadoEn: null,
+      },
+      {
+        id: 'cp-12', nombre: 'Federico Barrios', disciplina: 'Psicolog\u00eda', estado: 'pendiente',
+        inicioEn: null, firmadoEn: null,
+      },
+    ],
     acuerdos: [],
     creadaEn: '2026-09-21T10:30:00.000Z',
     actualizadaEn: '2026-09-21T10:30:00.000Z',
@@ -362,6 +423,30 @@ export const CONSULTAS_INTERDISCIPLINARIAS_SEED = [
     creadaEn: '2026-09-22T08:00:00.000Z',
     actualizadaEn: '2026-09-22T08:00:00.000Z',
   },
+  // Consultas sin equipo asignado: se pueden asignar desde la Agenda del día.
+  ...[
+    ['ci-5', 'pac-6'],
+    ['ci-6', 'pac-7'],
+    ['ci-7', 'pac-8'],
+    ['ci-8', 'pac-9'],
+    ['ci-9', 'pac-10'],
+    ['ci-10', 'pac-11'],
+  ].map(([id, pacienteId]) => ({
+    id,
+    pacienteId,
+    motivo: 'Valoraci\u00f3n interdisciplinaria',
+    equipoAsignadoId: null,
+    equipoAsignadoNombre: null,
+    disciplinas: [],
+    convocante: 'BURGUE\u00d1O FERNANDO',
+    fechaReunion: '2026-11-30',
+    prioridad: 'media',
+    observaciones: '',
+    participantes: [],
+    acuerdos: [],
+    creadaEn: '2026-11-30T09:00:00.000Z',
+    actualizadaEn: '2026-11-30T09:00:00.000Z',
+  })),
 ]
 
 export function estadoInicial() {
@@ -372,7 +457,7 @@ export function estadoInicial() {
     secuencia: {
       interconsulta: INTERCONSULTAS_SEED.length,
       consulta: CONSULTAS_INTERDISCIPLINARIAS_SEED.length,
-      participante: 9,
+      participante: 12,
       acuerdo: 0,
       equipo: EQUIPOS_SEED.length,
       equipoIntegrante: 9,

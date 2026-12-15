@@ -2,12 +2,13 @@ import { useMemo, useState } from 'react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import TabsMuestra from '../../components/ui/TabsMuestra.jsx'
 import Icon from '../../components/ui/Icon.jsx'
-import { ClipboardCheck, PencilLine, Users } from 'lucide-react'
+import { ClipboardCheck, Users } from 'lucide-react'
 import Select from '../../components/ui/Select.jsx'
 import Pagination from '../../components/ui/Pagination.jsx'
 import ModalEquipoConsulta from '../../components/interdisciplinaria/ModalEquipoConsulta.jsx'
 import ModalSeguimiento from '../../components/interdisciplinaria/ModalSeguimiento.jsx'
 import ModalAsignarEquipoMultiple from '../../components/interdisciplinaria/ModalAsignarEquipoMultiple.jsx'
+import CeldaEquipo from '../../components/interdisciplinaria/CeldaEquipo.jsx'
 import { ESTADOS_CI } from '../../data/catalogos.js'
 import { usarDb } from '../../store/db.js'
 import {
@@ -42,9 +43,6 @@ function FilaConsulta({
   const firmados = contarFirmados(consulta)
   const total = consulta.participantes.length
   const sinEquipo = !tieneEquipo(consulta)
-  // Si alguien ya inició su registro (o firmó), el equipo queda bloqueado:
-  // cambiarlo perdería el seguimiento en curso.
-  const bloqueado = consulta.participantes.some((p) => p.estado !== 'pendiente')
 
   return (
     <tr>
@@ -64,44 +62,13 @@ function FilaConsulta({
         </div>
       </td>
 
-      {/* Equipo: botón que abre el popup para asignar / quitar */}
+      {/* Equipo: mismo botón compartido con la Agenda del día */}
       <td>
-        {sinEquipo ? (
-          <button
-            type="button"
-            className="btn btn--outline tabla-accion accion-equipo"
-            aria-label={`Asignar equipo a la consulta de ${paciente?.nombre ?? ''}`}
-            onClick={() => onAbrirEquipo(consulta.id)}
-          >
-            <Users size={14} strokeWidth={2} aria-hidden="true" />
-            Equipo
-            <span className="badge-sin-asignar">Sin asignar</span>
-          </button>
-        ) : (
-          <div className="equipo-celda-acciones">
-            <span
-              className="equipo-nombre-chip"
-              title={`Participantes: ${consulta.participantes.map((p) => p.nombre).join(', ')}`}
-            >
-              <Users size={14} strokeWidth={2} aria-hidden="true" />
-              {consulta.equipoAsignadoNombre}
-            </span>
-            <button
-              type="button"
-              className="action-btn"
-              title={
-                bloqueado
-                  ? 'El equipo no se puede cambiar: el seguimiento ya inició'
-                  : 'Cambiar equipo'
-              }
-              aria-label={`Cambiar el equipo de la consulta de ${paciente?.nombre ?? ''}`}
-              disabled={bloqueado}
-              onClick={() => onAbrirEquipo(consulta.id)}
-            >
-              <PencilLine size={14} strokeWidth={2} aria-hidden="true" />
-            </button>
-          </div>
-        )}
+        <CeldaEquipo
+          consulta={consulta}
+          nombrePaciente={paciente?.nombre ?? ''}
+          onAbrirEquipo={onAbrirEquipo}
+        />
       </td>
 
       {/* Estado: botón Seguimiento con el badge de estado + firmas */}
@@ -159,6 +126,8 @@ export default function InterdisciplinariaListado() {
     const profesional = filtros.profesional.trim().toLowerCase()
 
     return db.consultas.filter((consulta) => {
+      // Sólo se listan las consultas que tienen equipo asignado.
+      if (!tieneEquipo(consulta)) return false
       const paciente = pacientes[consulta.pacienteId]
       if (pacienteTexto && !(paciente?.nombre ?? '').toLowerCase().includes(pacienteTexto)) return false
       if (documento && !(paciente?.ci ?? '').toLowerCase().includes(documento)) return false

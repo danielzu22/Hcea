@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { Search, Users, UserRound } from 'lucide-react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import Select from '../../components/ui/Select.jsx'
+import CeldaEquipo from '../../components/interdisciplinaria/CeldaEquipo.jsx'
+import ModalEquipoConsulta from '../../components/interdisciplinaria/ModalEquipoConsulta.jsx'
 import { usarDb } from '../../store/db.js'
-import { tieneEquipo } from '../../lib/consulta.js'
 import iconoCancel from '../../assets/images/cancel-25.png'
 import iconoPendiente from '../../assets/images/pendiente-grid.png'
 
@@ -48,14 +49,14 @@ export default function AgendaDelDia() {
   const db = usarDb()
   const [paciente, setPaciente] = useState('')
   const [inicio, setInicio] = useState('')
+  const [modalEquipoId, setModalEquipoId] = useState(null)
 
-  // Equipo asignado por paciente (desde las consultas interdisciplinarias).
-  const equipoPorPaciente = new Map()
+  // Consulta interdisciplinaria de cada paciente de la agenda (por nombre).
+  const consultaPorPaciente = new Map()
   db.consultas.forEach((consulta) => {
-    if (!tieneEquipo(consulta) || !consulta.equipoAsignadoNombre) return
     const registrado = db.pacientes.find((item) => item.id === consulta.pacienteId)
     if (!registrado) return
-    equipoPorPaciente.set(normalizarNombre(registrado.nombre), consulta.equipoAsignadoNombre)
+    consultaPorPaciente.set(normalizarNombre(registrado.nombre), consulta)
   })
 
   return (
@@ -121,7 +122,7 @@ export default function AgendaDelDia() {
             </thead>
             <tbody>
               {FILAS.map((fila) => {
-                const equipo = equipoPorPaciente.get(normalizarNombre(fila.paciente))
+                const consulta = consultaPorPaciente.get(normalizarNombre(fila.paciente))
                 return (
                   <tr key={fila.nro}>
                     <td className="agenda-dia__icono">
@@ -136,18 +137,13 @@ export default function AgendaDelDia() {
                     <td>{fila.edad}</td>
                     <td>SERVICIO DE MEDICINA GENERAL</td>
                     <td className="agenda-dia__interd">
-                      <span
-                        className={`agenda-dia__interd-icono ${
-                          equipo
-                            ? 'agenda-dia__interd-icono--on'
-                            : 'agenda-dia__interd-icono--off'
-                        }`}
-                        data-tooltip={equipo ? `Equipo: ${equipo}` : undefined}
-                        tabIndex={equipo ? 0 : undefined}
-                        aria-label={equipo ? `Equipo: ${equipo}` : undefined}
-                      >
-                        <Users size={18} strokeWidth={2} aria-hidden="true" />
-                      </span>
+                      {consulta ? (
+                        <CeldaEquipo
+                          consulta={consulta}
+                          nombrePaciente={fila.paciente}
+                          onAbrirEquipo={setModalEquipoId}
+                        />
+                      ) : null}
                     </td>
                     <td className="agenda-dia__estado">
                       <img src={iconoPendiente} alt="Pendiente" />
@@ -159,6 +155,13 @@ export default function AgendaDelDia() {
           </table>
         </div>
       </div>
+
+      {modalEquipoId ? (
+        <ModalEquipoConsulta
+          consultaId={modalEquipoId}
+          onCerrar={() => setModalEquipoId(null)}
+        />
+      ) : null}
     </SampleShell>
   )
 }
