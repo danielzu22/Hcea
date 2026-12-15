@@ -13,6 +13,9 @@ function normalizar(texto) {
     .toLowerCase()
 }
 
+// Sólo los dígitos de un documento ("4.123.456-7" -> "41234567").
+const soloDigitos = (texto) => String(texto ?? '').replace(/\D/g, '')
+
 const OPCIONES_DISCIPLINA = [
   { value: '', label: 'Todas las disciplinas' },
   ...Array.from(new Set(PROFESIONALES.map((profesional) => profesional.especialidad)))
@@ -48,10 +51,15 @@ export default function ModalAgregarIntegrantes({ equipo, onConfirmar, onCerrar 
   const coincidencias = useMemo(() => {
     const consulta = normalizar(texto.trim())
     if (!consulta && !disciplina) return []
+    const digitosConsulta = soloDigitos(consulta)
     return PROFESIONALES.filter((profesional) => {
       if (disciplina && profesional.especialidad !== disciplina) return false
       if (!consulta) return true
-      return normalizar(`${profesional.nombre} ${profesional.especialidad}`).includes(consulta)
+      // Busca por nombre/apellido o por documento (con o sin puntos y guiones)
+      const porNombre = normalizar(profesional.nombre).includes(consulta)
+      const porDocumento =
+        digitosConsulta.length > 0 && soloDigitos(profesional.ci).includes(digitosConsulta)
+      return porNombre || porDocumento
     }).slice(0, 8)
   }, [texto, disciplina])
 
@@ -133,7 +141,7 @@ export default function ModalAgregarIntegrantes({ equipo, onConfirmar, onCerrar 
               <input
                 type="text"
                 className="add-interconsulta__input"
-                placeholder="Buscar por nombre, apellido o disciplina..."
+                placeholder="Documento o nombre (Ej: 12345678 o Perez)"
                 value={texto}
                 autoComplete="off"
                 autoFocus
