@@ -2,7 +2,7 @@
 // (o al que vuelve con "Restablecer datos de ejemplo").
 import { USUARIO_ACTUAL } from './catalogos.js'
 
-export const VERSION_DB = 9
+export const VERSION_DB = 10
 
 export const PACIENTES = [
   {
@@ -15,27 +15,35 @@ export const PACIENTES = [
   },
   {
     id: 'pac-2',
-    nombre: 'María Pérez',
-    ci: '1.111.111-1',
-    edad: 34,
+    nombre: 'PINTOS PAULA',
+    ci: '',
+    edad: 30,
     sexo: 'Femenino',
-    fechaNacimiento: '1992-04-18',
+    fechaNacimiento: '1996-05-10',
   },
   {
     id: 'pac-3',
-    nombre: 'Lucía Gómez',
-    ci: '2.222.222-2',
-    edad: 41,
+    nombre: 'TESTING SOFIA',
+    ci: '5.815.654-8',
+    edad: 26,
     sexo: 'Femenino',
-    fechaNacimiento: '1985-07-02',
+    fechaNacimiento: '2000-02-14',
   },
   {
     id: 'pac-4',
-    nombre: 'Rosa Fernández',
-    ci: '3.333.333-3',
-    edad: 29,
+    nombre: 'TESTING ANAH\u00cd',
+    ci: '6.199.498-1',
+    edad: 10,
     sexo: 'Femenino',
-    fechaNacimiento: '1997-01-25',
+    fechaNacimiento: '2016-08-03',
+  },
+  {
+    id: 'pac-5',
+    nombre: 'TESTING BAIRO',
+    ci: '6.234.583-2',
+    edad: 56,
+    sexo: 'Masculino',
+    fechaNacimiento: '1970-06-21',
   },
 ]
 
@@ -327,7 +335,7 @@ export const CONSULTAS_INTERDISCIPLINARIAS_SEED = [
   },
   {
     id: 'ci-4',
-    pacienteId: 'pac-2',
+    pacienteId: 'pac-5',
     motivo: 'Valoraci\u00f3n conjunta previa a cirug\u00eda',
     equipoAsignadoId: 'eq-3',
     equipoAsignadoNombre: 'Primera infancia',
