@@ -23,8 +23,8 @@ function normalizarNombre(texto) {
 
 const OPCIONES_INICIO = [
   { value: '', label: '--' },
-  { value: 'consulta', label: 'Consulta' },
-  { value: 'procedimiento', label: 'Procedimiento' },
+  { value: '10:22', label: '10:22' },
+  { value: '11:09', label: '11:09' },
 ]
 
 const FILAS = [
@@ -109,17 +109,17 @@ export default function AgendaDelDia() {
         <div className="agenda-dia__barra">
           <form className="agenda-dia__filtros" onSubmit={(evento) => evento.preventDefault()}>
             <label className="agenda-dia__campo">
-              <span>Paciente:</span>
+              <span>Paciente</span>
               <input
                 type="text"
-                placeholder="Juan Pérez o 12345678"
+                placeholder="Ej. Juan Pérez o 12345678"
                 value={paciente}
                 onChange={(evento) => setPaciente(evento.target.value)}
               />
             </label>
 
             <label className="agenda-dia__campo">
-              <span>Inicio de Agenda:</span>
+              <span>Inicio de Agenda</span>
               <Select
                 ariaLabel="Inicio de Agenda"
                 valor={inicio}

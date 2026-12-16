@@ -23,7 +23,7 @@
     &__filtros {
         display: flex;
         align-items: flex-end;
-        gap: 1rem;
+        gap: 1.6rem;
         flex-wrap: wrap;
         flex: 0 0 auto;
         // El reset global pone width:100% a los form; acá debe medir su contenido
@@ -32,19 +32,23 @@
 
     &__campo {
         display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.8rem;
         font-family: var.$font-main;
         font-size: 1.2rem;
+        font-weight: var.$fw-semibold;
         color: var.$color-text;
+        white-space: nowrap;
 
         input {
-            width: 24rem;
+            width: 18rem;
             padding: 0.6rem 0.8rem;
             border: 1px solid #ced4da;
             border-radius: 4px;
             font-family: var.$font-main;
             font-size: 1.3rem;
+            font-weight: var.$fw-regular;
             color: var.$color-text;
 
             &::placeholder {
@@ -53,7 +57,7 @@
         }
 
         .custom-select-wrapper {
-            width: 16rem;
+            width: 8.5rem;
         }
     }
 
