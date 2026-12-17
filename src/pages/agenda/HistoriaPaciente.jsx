@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
+import SeccionFicha from '../../components/agenda/SeccionFicha.jsx'
 import { usarDb } from '../../store/db.js'
 import {
   ANTECEDENTES_FAMILIARES,
@@ -22,32 +23,6 @@ import {
   SUCESOS_VITALES,
   ULTIMA_CONSULTA,
 } from '../../data/resumenClinico.js'
-
-// Sección con el cabezal de color de la Historia clínica (Problemas activos,
-// Antecedentes, etc.).
-function Seccion({ titulo, Icono, tono = 'azul', extra, centrada = false, className = '', children }) {
-  const clases = [
-    'ficha-seccion',
-    `ficha-seccion--${tono}`,
-    centrada ? 'ficha-seccion--centrada' : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ')
-
-  return (
-    <section className={clases}>
-      <header className="ficha-seccion__cabecera">
-        <span className="ficha-seccion__titulo">
-          {Icono ? <Icono size={17} strokeWidth={1.8} aria-hidden="true" /> : null}
-          {titulo}
-        </span>
-        {extra ? <span className="ficha-seccion__extra">{extra}</span> : null}
-      </header>
-      <div className="ficha-seccion__cuerpo">{children}</div>
-    </section>
-  )
-}
 
 function ListaClinica({ items, conIcono = false }) {
   return (
@@ -118,27 +93,27 @@ export default function HistoriaPaciente() {
         </nav>
 
         <div className="ficha-paciente__grid">
-          <Seccion titulo="Problemas activos" Icono={BriefcaseMedical} tono="rojo">
+          <SeccionFicha titulo="Problemas activos" Icono={BriefcaseMedical} tono="rojo">
             <ListaClinica items={PROBLEMAS_ACTIVOS} />
-          </Seccion>
+          </SeccionFicha>
 
-          <Seccion titulo="Antecedentes personales" Icono={FolderUser} tono="naranja">
+          <SeccionFicha titulo="Antecedentes personales" Icono={FolderUser} tono="naranja">
             <ListaClinica items={ANTECEDENTES_PERSONALES} conIcono />
-          </Seccion>
+          </SeccionFicha>
 
-          <Seccion titulo="Antecedentes familiares" Icono={Users} tono="azul">
+          <SeccionFicha titulo="Antecedentes familiares" Icono={Users} tono="azul">
             <ListaClinica items={ANTECEDENTES_FAMILIARES} conIcono />
-          </Seccion>
+          </SeccionFicha>
 
-          <Seccion titulo="Antecedentes socioeconómicos" Icono={House} tono="verde">
+          <SeccionFicha titulo="Antecedentes socioeconómicos" Icono={House} tono="verde">
             <p className="ficha-vacio">No hay datos</p>
-          </Seccion>
+          </SeccionFicha>
 
-          <Seccion titulo="Suceso vital estresante" Icono={TriangleAlert} tono="gris">
+          <SeccionFicha titulo="Suceso vital estresante" Icono={TriangleAlert} tono="gris">
             <ListaClinica items={SUCESOS_VITALES} conIcono />
-          </Seccion>
+          </SeccionFicha>
 
-          <Seccion titulo="Mi última consulta" centrada className="ficha-seccion--ancho">
+          <SeccionFicha titulo="Mi última consulta" centrada className="ficha-seccion--ancho">
             <table className="ficha-tabla">
               <thead>
                 <tr>
@@ -155,9 +130,9 @@ export default function HistoriaPaciente() {
                 </tr>
               </tbody>
             </table>
-          </Seccion>
+          </SeccionFicha>
 
-          <Seccion
+          <SeccionFicha
             titulo="Gestación actual"
             Icono={Baby}
             tono="azul"
@@ -200,9 +175,9 @@ export default function HistoriaPaciente() {
                 </div>
               </fieldset>
             </div>
-          </Seccion>
+          </SeccionFicha>
 
-          <Seccion
+          <SeccionFicha
             titulo="Controles de embarazo"
             Icono={CalendarCheck}
             tono="azul"
@@ -226,7 +201,7 @@ export default function HistoriaPaciente() {
                 ))}
               </tbody>
             </table>
-          </Seccion>
+          </SeccionFicha>
         </div>
       </div>
     </SampleShell>

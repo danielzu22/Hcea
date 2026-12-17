@@ -1,0 +1,357 @@
+@use "../abstracts/variables" as var;
+
+/* ==========================================================================
+   BLOCK: Consulta del paciente (Historia clínica)
+   ========================================================================== */
+
+.consulta-paciente {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+    font-family: var.$font-main;
+
+    // Inputs y textareas con el borde celeste de la ficha
+    input[type="text"],
+    input[type="date"],
+    textarea {
+        padding: 0.5rem 0.8rem;
+        border: 1px solid #7fc7e8;
+        border-radius: 4px;
+        font-family: var.$font-main;
+        font-size: 1.2rem;
+        color: #333333;
+        background-color: #ffffff;
+
+        &:hover {
+            background-color: #ffffff;
+        }
+
+        &::placeholder {
+            color: #7a8a9e;
+        }
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    .custom-select__trigger {
+        padding: 0.5rem 0.9rem;
+        border-color: #7fc7e8;
+        font-size: 1.2rem;
+    }
+
+    &__ayuda {
+        margin: 0.6rem 0 0;
+        text-align: center;
+        font-size: 1.1rem;
+        color: #3c4a5f;
+    }
+}
+
+// Motivos de consulta
+.consulta-motivos {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    &__checks {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4rem;
+        flex-wrap: wrap;
+        padding: 0.4rem 0;
+    }
+}
+
+.consulta-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var.$font-main;
+    font-size: 1.25rem;
+    font-weight: var.$fw-regular;
+    color: #4a5568;
+    cursor: pointer;
+
+    input {
+        width: 18px;
+        height: 18px;
+        accent-color: var.$color-brand-blue;
+    }
+}
+
+.consulta-textarea {
+    width: 100%;
+    min-height: 9rem;
+}
+
+// Otros controles
+.consulta-controles {
+    display: grid;
+    grid-template-columns: repeat(2, 34rem);
+    gap: 0.9rem 3rem;
+    align-items: center;
+}
+
+.consulta-campo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    &__label {
+        flex-shrink: 0;
+        min-width: 9rem;
+        font-family: var.$font-main;
+        font-size: 1.2rem;
+        color: #2c3e50;
+    }
+
+    .custom-select-wrapper {
+        width: 13rem;
+    }
+}
+
+.consulta-fecha {
+    width: 13rem;
+}
+
+.consulta-pesquisa {
+    grid-column: 1 / -1;
+    max-width: 48rem;
+    margin: 0.4rem 0 0;
+    padding: 0.8rem 1rem 0.9rem;
+    border: 1px solid #7fc7e8;
+    border-radius: 4px;
+
+    legend {
+        padding: 0 0.4rem;
+        font-family: var.$font-main;
+        font-size: 1.1rem;
+        color: #2c3e50;
+    }
+
+    &__fila {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    &__input {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+// Examen físico y valoraciones
+.consulta-examen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.6rem;
+    align-items: stretch;
+
+    &__medidas {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.7rem 1.4rem;
+        align-content: start;
+    }
+
+    &__obs {
+        min-height: 9rem;
+        height: 100%;
+    }
+}
+
+.consulta-medida {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    font-size: 1.2rem;
+    color: #333333;
+
+    &__label {
+        min-width: 3.6rem;
+        font-weight: var.$fw-semibold;
+    }
+
+    input[type="text"] {
+        width: 7rem;
+        padding: 0.35rem 0.5rem;
+        text-align: center;
+    }
+
+    &__unidad {
+        font-size: 1.05rem;
+        color: #4a5568;
+    }
+
+    &__par {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+
+        input[type="text"] {
+            width: 4.2rem;
+        }
+    }
+
+    &__grafico {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: #159fdb;
+        cursor: pointer;
+    }
+}
+
+// Problemas / Diagnósticos
+.consulta-problemas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.2rem;
+    align-items: end;
+}
+
+.consulta-panel {
+    background-color: #ffffff;
+    border: 1px solid #b9d6ea;
+    border-radius: 8px;
+    overflow: hidden;
+
+    &__cabecera {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 3.6rem;
+        padding: 0 1rem 0 1.2rem;
+        background-color: #7fd1ea;
+        color: #ffffff;
+    }
+
+    &__titulo {
+        font-family: var.$font-main;
+        font-size: 1.25rem;
+        font-weight: var.$fw-semibold;
+    }
+
+    &__historico {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: #ffffff;
+        font-family: var.$font-main;
+        font-size: 1.1rem;
+        font-weight: var.$fw-semibold;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    &__lista {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 20rem;
+        overflow-y: auto;
+    }
+
+    &__buscar {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+
+        input[type="text"] {
+            width: 18rem;
+            padding: 0.35rem 0.6rem;
+            font-size: 1.05rem;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem;
+            border: none;
+            background: transparent;
+            color: #159fdb;
+            cursor: pointer;
+        }
+    }
+}
+
+.consulta-problema {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 1.15rem;
+    color: #333333;
+    border-bottom: 1px solid #eef3fa;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &__borrar {
+        flex-shrink: 0;
+        color: #159fdb;
+    }
+
+    > span {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__ir {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background-color: #159fdb;
+        color: #ffffff;
+        cursor: pointer;
+    }
+}
+
+@media (max-width: 1200px) {
+    .consulta-controles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem 1.6rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .consulta-examen {
+        grid-template-columns: 1fr;
+    }
+
+    .consulta-problemas {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 768px) {
+    .consulta-controles {
+        grid-template-columns: 1fr;
+    }
+
+    .consulta-examen__medidas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
