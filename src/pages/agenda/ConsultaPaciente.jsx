@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
+  Baby,
   ChartLine,
   Check,
   ChevronDown,
@@ -10,7 +11,6 @@ import {
   Search,
   Stethoscope,
   Trash2,
-  TriangleAlert,
 } from 'lucide-react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import SeccionFicha from '../../components/agenda/SeccionFicha.jsx'
@@ -224,6 +224,7 @@ export default function ConsultaPaciente() {
     pesquisa: 'Si',
   })
   const [embarazo, setEmbarazo] = useState(false)
+  const [controlSalud, setControlSalud] = useState(false)
   const [abiertas, setAbiertas] = useState({})
   const [datosEmbarazo, setDatosEmbarazo] = useState(DATOS_EMBARAZO_INICIAL)
 
@@ -261,7 +262,15 @@ export default function ConsultaPaciente() {
           <div className="consulta-motivos">
             <div className="consulta-motivos__checks">
               <label className="consulta-check">
-                <input type="checkbox" />
+                <input
+                  type="checkbox"
+                  checked={controlSalud}
+                  onChange={(evento) => {
+                    const activo = evento.target.checked
+                    setControlSalud(activo)
+                    if (!activo) setEmbarazo(false)
+                  }}
+                />
                 <span>Control de salud</span>
               </label>
               <label className="consulta-check">
@@ -270,18 +279,23 @@ export default function ConsultaPaciente() {
               </label>
             </div>
 
-            <label className="consulta-embarazo-aviso">
-              <TriangleAlert size={18} strokeWidth={2} aria-hidden="true" />
-              <span className="consulta-embarazo-aviso__texto">
-                ¿La consulta corresponde a un control de embarazo?
-              </span>
-              <input
-                type="checkbox"
-                checked={embarazo}
-                onChange={(evento) => setEmbarazo(evento.target.checked)}
-                aria-label="¿La consulta corresponde a un control de embarazo?"
-              />
-            </label>
+            {controlSalud ? (
+              <label className="consulta-embarazo-aviso">
+                <span className="consulta-embarazo-aviso__icono" aria-hidden="true">
+                  <Baby size={42} strokeWidth={1.7} />
+                </span>
+                <input
+                  type="checkbox"
+                  checked={embarazo}
+                  onChange={(evento) => setEmbarazo(evento.target.checked)}
+                  aria-label="¿La consulta corresponde a un control de embarazo?"
+                />
+                <span className="consulta-embarazo-aviso__texto">
+                  ¿La consulta corresponde a un control de embarazo?
+                </span>
+                <span className="consulta-embarazo-aviso__badge">Importante</span>
+              </label>
+            ) : null}
 
             <input
               type="text"

@@ -94,37 +94,53 @@
     }
 }
 
-// Aviso "Control de embarazo": ocupa todo el ancho de Motivos de consulta
+// Aviso "Control de embarazo": tarjeta celeste, contenido centrado y badge
 .consulta-embarazo-aviso {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
     width: 100%;
     margin: 0.2rem 0;
-    padding: 0.9rem 1rem;
-    border: 1px solid #f0c36d;
-    border-radius: 6px;
-    background-color: #fff8e6;
-    color: #6b4f12;
+    padding: 1rem 1.4rem;
+    border: 2px solid #1e8ec9;
+    border-radius: 10px;
+    background-color: #d9f2fd;
+    color: #0b1730;
     font-family: var.$font-main;
-    font-size: 1.25rem;
-    font-weight: var.$fw-medium;
+    font-size: 1.35rem;
+    font-weight: var.$fw-semibold;
+    text-align: center;
     cursor: pointer;
 
-    > svg {
+    &__icono {
+        display: inline-flex;
         flex-shrink: 0;
-        color: #d98b00;
+        color: #0787c4;
     }
 
     &__texto {
-        flex: 1;
+        flex: 0 1 auto;
         min-width: 0;
+    }
+
+    &__badge {
+        flex-shrink: 0;
+        padding: 0.25rem 1rem;
+        border-radius: 20px;
+        background-color: #028fd0;
+        color: #ffffff;
+        font-size: 1.15rem;
+        font-weight: var.$fw-semibold;
+        line-height: 1.2;
+        white-space: nowrap;
     }
 
     input[type="checkbox"] {
         flex-shrink: 0;
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
         accent-color: var.$color-brand-blue;
         cursor: pointer;
     }
