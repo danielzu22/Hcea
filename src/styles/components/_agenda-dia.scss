@@ -125,6 +125,19 @@
         }
     }
 
+    // Nombre del paciente: abre su ficha / Historia clínica
+    &__paciente-link {
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            color: var.$color-brand-blue;
+            text-decoration: underline;
+        }
+    }
+
     // Columna Interdisciplinaria: usa el mismo botón que Consultas interdisciplinarias
     &__interd {
         text-align: left;

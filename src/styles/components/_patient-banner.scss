@@ -107,3 +107,53 @@
         max-width: 9rem;
     }
 }
+
+/* Cabezal con los datos del paciente (ficha / Historia clínica) */
+.patient-banner--paciente {
+    .patient-banner__inner {
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+    .patient-banner__info {
+        flex: 1;
+        justify-content: center;
+        gap: 1.1rem;
+    }
+
+    .patient-banner__actions {
+        gap: 1.2rem;
+    }
+}
+
+.patient-banner__paciente-icono {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.patient-banner__name {
+    font-family: var.$font-main;
+    font-weight: var.$fw-bold;
+    color: #333333;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+    letter-spacing: 0.2px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    white-space: nowrap;
+}
+
+.patient-banner__data {
+    font-family: var.$font-main;
+    font-size: 1.4rem;
+    color: #444444;
+    white-space: nowrap;
+}
+
+.patient-banner__data + .patient-banner__data::before {
+    content: "|";
+    margin: 0 0.8rem;
+    color: #b8c4d4;
+}

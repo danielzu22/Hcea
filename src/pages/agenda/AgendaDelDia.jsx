@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Search, Users, UserRound } from 'lucide-react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import Select from '../../components/ui/Select.jsx'
@@ -58,6 +59,12 @@ export default function AgendaDelDia() {
     const registrado = db.pacientes.find((item) => item.id === consulta.pacienteId)
     if (!registrado) return
     consultaPorPaciente.set(normalizarNombre(registrado.nombre), consulta)
+  })
+
+  // Paciente registrado para cada fila de la agenda (para abrir su ficha).
+  const pacientePorNombre = new Map()
+  db.pacientes.forEach((registrado) => {
+    pacientePorNombre.set(normalizarNombre(registrado.nombre), registrado)
   })
 
   // Deja asignar equipo a cualquier fila: si el paciente todavía no tiene
@@ -167,6 +174,7 @@ export default function AgendaDelDia() {
             <tbody>
               {FILAS.map((fila) => {
                 const consulta = consultaPorPaciente.get(normalizarNombre(fila.paciente))
+                const registrado = pacientePorNombre.get(normalizarNombre(fila.paciente))
                 return (
                   <tr key={fila.nro}>
                     <td className="agenda-dia__icono">
@@ -175,7 +183,19 @@ export default function AgendaDelDia() {
                     <td>CONSULTA</td>
                     <td>11:24</td>
                     <td>{fila.nro}</td>
-                    <td>{fila.paciente}</td>
+                    <td>
+                      {registrado ? (
+                        <Link
+                          to={`/agenda/paciente/${registrado.id}`}
+                          className="agenda-dia__paciente-link"
+                          title="Ver resumen del paciente"
+                        >
+                          {fila.paciente}
+                        </Link>
+                      ) : (
+                        fila.paciente
+                      )}
+                    </td>
                     <td>{fila.tipo}</td>
                     <td>{fila.documento}</td>
                     <td>{fila.edad}</td>

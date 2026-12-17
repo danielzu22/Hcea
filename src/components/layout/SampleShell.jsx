@@ -5,13 +5,14 @@ import PatientBanner from './PatientBanner.jsx'
 import VerticalMenu from './VerticalMenu.jsx'
 
 // Armazón de la aplicación maquetada: header + pestañas del sistema + cabezal
-// (hospital/fecha/accesos) + menú vertical + contenido.
-export default function SampleShell({ children }) {
+// (hospital/fecha/accesos) + menú vertical + contenido. Si se pasa un paciente,
+// el cabezal muestra los datos de ese paciente en lugar del hospital.
+export default function SampleShell({ children, paciente = null }) {
   return (
     <>
       <Header />
       <TabsSistema />
-      <PatientBanner />
+      <PatientBanner paciente={paciente} />
       <section className="main-section">
         <div className="container">
           <div className="main-layout">

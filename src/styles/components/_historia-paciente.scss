@@ -1,0 +1,282 @@
+@use "../abstracts/variables" as var;
+
+/* ==========================================================================
+   BLOCK: Ficha / Resumen del paciente (Historia clínica)
+   ========================================================================== */
+
+.ficha-paciente {
+    &__volver {
+        margin-bottom: 1.4rem;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2rem;
+        align-items: start;
+        margin-bottom: 2rem;
+    }
+}
+
+// Sección con el cabezal de color de la Historia clínica
+.ficha-seccion {
+    background-color: #ffffff;
+    border: 1px solid #b9d6ea;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+    &--ancho {
+        grid-column: 1 / -1;
+    }
+
+    &__cabecera {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 4rem;
+        background-color: #7fd1ea;
+        color: #ffffff;
+        font-family: var.$font-main;
+        font-size: 1.35rem;
+        font-weight: var.$fw-semibold;
+    }
+
+    &__titulo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        height: 4rem;
+        padding: 0 2.8rem 0 1.2rem;
+        background-color: #159fdb;
+        color: #ffffff;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+        white-space: nowrap;
+    }
+
+    &__extra {
+        padding-right: 1.4rem;
+        font-size: 1.25rem;
+        font-weight: var.$fw-semibold;
+        color: #1f3a5f;
+        white-space: nowrap;
+    }
+
+    &__cuerpo {
+        padding: 1rem 1.4rem 1.2rem;
+        background-color: #ffffff;
+        font-family: var.$font-main;
+        font-size: 1.2rem;
+        color: #333333;
+    }
+
+    &--rojo .ficha-seccion__titulo {
+        background-color: #f2684d;
+    }
+
+    &--naranja .ficha-seccion__titulo {
+        background-color: #f5a11f;
+    }
+
+    &--verde .ficha-seccion__titulo {
+        background-color: #2e9e5b;
+    }
+
+    &--gris .ficha-seccion__titulo {
+        background-color: #9aa0a6;
+    }
+
+    &--centrada {
+        .ficha-seccion__cabecera {
+            justify-content: center;
+        }
+
+        .ficha-seccion__titulo {
+            background-color: transparent;
+            clip-path: none;
+            padding: 0 1.2rem;
+        }
+    }
+}
+
+// Listas clínicas (Problemas activos, Antecedentes, Sucesos)
+.ficha-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-size: 1.2rem;
+        color: #333333;
+        text-transform: uppercase;
+        line-height: 1.35;
+    }
+
+    &__icono {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background-color: #159fdb;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.ficha-vacio {
+    margin: 0;
+    padding: 0.8rem 0;
+    text-align: center;
+    color: #333333;
+    font-size: 1.2rem;
+}
+
+// Tablas de la ficha (Mi última consulta, Controles de embarazo)
+.ficha-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var.$font-main;
+
+    th {
+        background-color: #7fd1ea;
+        color: #ffffff;
+        font-size: 1.15rem;
+        font-weight: var.$fw-semibold;
+        text-align: left;
+        padding: 0.55rem 0.8rem;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: 0.55rem 0.8rem;
+        font-size: 1.2rem;
+        color: #333333;
+        border-bottom: 1px solid #eef3fa;
+        white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+}
+
+// Gestación actual
+.ficha-gestacion {
+    &__cuerpo {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 1.6rem;
+        align-items: start;
+    }
+
+    &__nota {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 0.8rem 1rem;
+        border-radius: 6px;
+        background-color: #eaf4fc;
+        color: #333333;
+        font-size: 1.15rem;
+        line-height: 1.45;
+
+        > svg {
+            align-self: flex-end;
+            color: #159fdb;
+        }
+
+        p {
+            margin: 0;
+        }
+    }
+}
+
+.ficha-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 2rem;
+}
+
+.ficha-dato {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    font-size: 1.2rem;
+    color: #333333;
+
+    &__label {
+        flex-shrink: 0;
+        min-width: 12rem;
+    }
+
+    &__valor {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        font-weight: var.$fw-semibold;
+    }
+
+    small {
+        font-size: 1.05rem;
+        font-weight: var.$fw-regular;
+        color: #555555;
+    }
+
+    &--ancho {
+        grid-column: 1 / -1;
+    }
+}
+
+.ficha-confirmado {
+    margin: 1.2rem 0 0;
+    padding: 0.8rem 1rem 1rem;
+    border: 1px solid #7fc7e8;
+    border-radius: 4px;
+
+    legend {
+        padding: 0 0.4rem;
+        font-size: 1.05rem;
+        color: #333333;
+    }
+
+    &__contenido {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        font-size: 1.15rem;
+        color: #333333;
+
+        strong {
+            flex-shrink: 0;
+            font-weight: var.$fw-semibold;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .ficha-paciente__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-gestacion__cuerpo {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-datos {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-seccion__extra {
+        white-space: normal;
+        text-align: right;
+    }
+}

@@ -8,6 +8,7 @@ import InterdisciplinariaNueva from './pages/interdisciplinaria/Nueva.jsx'
 import InterdisciplinariaDetalle from './pages/interdisciplinaria/Detalle.jsx'
 import InterdisciplinariaEquipos from './pages/interdisciplinaria/Equipos.jsx'
 import AgendaDelDia from './pages/agenda/AgendaDelDia.jsx'
+import HistoriaPaciente from './pages/agenda/HistoriaPaciente.jsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/" element={<Portal />} />
 
         <Route path="/agenda" element={<AgendaDelDia />} />
+        <Route path="/agenda/paciente/:id" element={<HistoriaPaciente />} />
 
         <Route path="/interconsultas" element={<InterconsultasHistorico />} />
         <Route path="/interconsultas/nueva" element={<InterconsultasNueva />} />
