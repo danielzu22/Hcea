@@ -154,25 +154,15 @@ function AcordeonEmbarazo({ titulo, tipo = 'gris', extra, abierta, onToggle, chi
         aria-expanded={abierta}
         onClick={onToggle}
       >
-        <span
-          className={`embarazo-acordeon__icono ${
-            esFin ? 'embarazo-acordeon__icono--chevron' : 'embarazo-acordeon__icono--check'
-          }`}
-          aria-hidden="true"
-        >
-          {esFin ? (
-            abierta ? (
-              <ChevronUp size={16} strokeWidth={2.2} />
-            ) : (
-              <ChevronDown size={16} strokeWidth={2.2} />
-            )
-          ) : (
-            <Check size={14} strokeWidth={2.6} />
-          )}
-        </span>
-
         <span className="embarazo-acordeon__titulo">{titulo}</span>
         {extra ? <span className="embarazo-acordeon__extra">{extra}</span> : null}
+        <span className="embarazo-acordeon__chevron" aria-hidden="true">
+          {abierta ? (
+            <ChevronUp size={18} strokeWidth={2.2} />
+          ) : (
+            <ChevronDown size={18} strokeWidth={2.2} />
+          )}
+        </span>
       </button>
 
       {abierta ? <div className="embarazo-acordeon__cuerpo">{children}</div> : null}
@@ -284,12 +274,19 @@ export default function ConsultaPaciente() {
                 <span className="consulta-embarazo-aviso__icono" aria-hidden="true">
                   <Baby size={42} strokeWidth={1.7} />
                 </span>
-                <input
-                  type="checkbox"
-                  checked={embarazo}
-                  onChange={(evento) => setEmbarazo(evento.target.checked)}
-                  aria-label="¿La consulta corresponde a un control de embarazo?"
-                />
+                <span
+                  className={`consulta-embarazo-aviso__check ${
+                    embarazo ? 'consulta-embarazo-aviso__check--activo' : ''
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={embarazo}
+                    onChange={(evento) => setEmbarazo(evento.target.checked)}
+                    aria-label="¿La consulta corresponde a un control de embarazo?"
+                  />
+                  <Check size={15} strokeWidth={3} aria-hidden="true" />
+                </span>
                 <span className="consulta-embarazo-aviso__texto">
                   ¿La consulta corresponde a un control de embarazo?
                 </span>
