@@ -10,6 +10,7 @@ import {
   Search,
   Stethoscope,
   Trash2,
+  TriangleAlert,
 } from 'lucide-react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import SeccionFicha from '../../components/agenda/SeccionFicha.jsx'
@@ -255,7 +256,7 @@ export default function ConsultaPaciente() {
 
   return (
     <SampleShell paciente={paciente} embarazo={embarazo}>
-      <div className="consulta-paciente">
+      <div className="consulta-ficha">
         <SeccionFicha titulo="Motivos de consulta" centrada>
           <div className="consulta-motivos">
             <div className="consulta-motivos__checks">
@@ -267,15 +268,21 @@ export default function ConsultaPaciente() {
                 <input type="checkbox" />
                 <span>Patología</span>
               </label>
-              <label className="consulta-check">
-                <input
-                  type="checkbox"
-                  checked={embarazo}
-                  onChange={(evento) => setEmbarazo(evento.target.checked)}
-                />
-                <span>Control de embarazo</span>
-              </label>
             </div>
+
+            <label className="consulta-embarazo-aviso">
+              <TriangleAlert size={18} strokeWidth={2} aria-hidden="true" />
+              <span className="consulta-embarazo-aviso__texto">
+                ¿La consulta corresponde a un control de embarazo?
+              </span>
+              <input
+                type="checkbox"
+                checked={embarazo}
+                onChange={(evento) => setEmbarazo(evento.target.checked)}
+                aria-label="¿La consulta corresponde a un control de embarazo?"
+              />
+            </label>
+
             <input
               type="text"
               className="consulta-motivos__input"
@@ -809,7 +816,7 @@ export default function ConsultaPaciente() {
           </div>
         </SeccionFicha>
 
-        <p className="consulta-paciente__ayuda">
+        <p className="consulta-ficha__ayuda">
           Mesa de ayuda | Tel.: 2705 3912 - email: mesadeayuda@asse.com.uy
         </p>
       </div>

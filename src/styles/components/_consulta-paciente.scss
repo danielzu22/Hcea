@@ -4,10 +4,10 @@
    BLOCK: Consulta del paciente (Historia clínica)
    ========================================================================== */
 
-.consulta-paciente {
+.consulta-ficha {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 2rem;
     margin-bottom: 2rem;
     font-family: var.$font-main;
 
@@ -40,6 +40,17 @@
         padding: 0.5rem 0.9rem;
         border-color: #7fc7e8;
         font-size: 1.2rem;
+    }
+
+    // Los cabezales de esta pantalla usan el azul de marca (#159fdb) en lugar
+    // del celeste claro que tienen las secciones del Resumen del paciente.
+    .ficha-seccion__cabecera,
+    .consulta-panel__cabecera {
+        background-color: #159fdb;
+    }
+
+    .ficha-tabla th {
+        background-color: #159fdb;
     }
 
     &__ayuda {
@@ -80,6 +91,42 @@
         width: 18px;
         height: 18px;
         accent-color: var.$color-brand-blue;
+    }
+}
+
+// Aviso "Control de embarazo": ocupa todo el ancho de Motivos de consulta
+.consulta-embarazo-aviso {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin: 0.2rem 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid #f0c36d;
+    border-radius: 6px;
+    background-color: #fff8e6;
+    color: #6b4f12;
+    font-family: var.$font-main;
+    font-size: 1.25rem;
+    font-weight: var.$fw-medium;
+    cursor: pointer;
+
+    > svg {
+        flex-shrink: 0;
+        color: #d98b00;
+    }
+
+    &__texto {
+        flex: 1;
+        min-width: 0;
+    }
+
+    input[type="checkbox"] {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        accent-color: var.$color-brand-blue;
+        cursor: pointer;
     }
 }
 
