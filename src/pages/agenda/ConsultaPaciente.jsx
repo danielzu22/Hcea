@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ChartLine,
+  Check,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   RotateCw,
   Search,
   Stethoscope,
@@ -10,9 +13,14 @@ import {
 } from 'lucide-react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import SeccionFicha from '../../components/agenda/SeccionFicha.jsx'
+import GestacionActual from '../../components/agenda/GestacionActual.jsx'
 import Select from '../../components/ui/Select.jsx'
 import { usarDb } from '../../store/db.js'
-import { PROBLEMAS_ACTIVOS } from '../../data/resumenClinico.js'
+import {
+  CONTROLES_EMBARAZO,
+  GESTACION,
+  PROBLEMAS_ACTIVOS,
+} from '../../data/resumenClinico.js'
 
 const OPCIONES_VIGENCIA = [
   { value: 'Vigente', label: 'Vigente' },
@@ -28,6 +36,148 @@ const OPCIONES_SI_NO = [
   { value: 'Si', label: 'Sí' },
   { value: 'No', label: 'No' },
 ]
+
+const OPCIONES_ETNIA = [
+  { value: 'Blanca', label: 'Blanca' },
+  { value: 'Afrodescendiente', label: 'Afrodescendiente' },
+  { value: 'Indígena', label: 'Indígena' },
+  { value: 'Otra', label: 'Otra' },
+]
+
+const OPCIONES_ESTUDIOS = [
+  { value: 'Ninguno', label: 'Ninguno' },
+  { value: 'Primaria', label: 'Primaria' },
+  { value: 'Secundaria', label: 'Secundaria' },
+  { value: 'Terciaria', label: 'Terciaria' },
+  { value: 'Universitaria', label: 'Universitaria' },
+]
+
+const OPCIONES_ESTADO_CIVIL = [
+  { value: 'Soltera', label: 'Soltera' },
+  { value: 'Casada', label: 'Casada' },
+  { value: 'Unión libre', label: 'Unión libre' },
+  { value: 'Divorciada', label: 'Divorciada' },
+  { value: 'Viuda', label: 'Viuda' },
+]
+
+const OPCIONES_PESO_NACIDO = [
+  { value: 'n/c', label: 'n/c' },
+  { value: 'Bajo peso', label: 'Bajo peso' },
+  { value: 'Normal', label: 'Normal' },
+  { value: 'Macrosómico', label: 'Macrosómico' },
+]
+
+const DATOS_EMBARAZO_INICIAL = {
+  etnia: 'Blanca',
+  alfabeta: 'Si',
+  estudios: 'Secundaria',
+  estadoCivil: 'Casada',
+  viveSola: 'No',
+  familiarTuberculosis: 'No',
+  familiarDiabetes: 'Si',
+  familiarHipertension: 'Si',
+  familiarPreeclampsia: 'No',
+  familiarEclampsia: 'No',
+  personalTuberculosis: 'No',
+  personalDiabetes: 'Si',
+  personalGestacional: 'No',
+  personalHipertension: 'No',
+  personalPreeclampsia: 'No',
+  personalEclampsia: 'No',
+  personalCirugia: 'No',
+  personalVIH: 'No',
+  personalInfertilidad: 'No',
+  personalCardiopatia: 'No',
+  personalNefropatia: 'No',
+  personalViolencia: 'No',
+  gestasPrevias: 'Si',
+  partoPeso: 'n/c',
+  gemelares: 'No',
+}
+
+// Campo de texto / número de los formularios de embarazo.
+function CampoTexto({ label, defaultValue = '', corto = false, largo = false, numerico = false }) {
+  return (
+    <div className="embarazo-campo">
+      <span className="embarazo-campo__label">{label}</span>
+      <input
+        type="text"
+        className={[
+          'embarazo-campo__input',
+          corto ? 'embarazo-campo__input--corto' : '',
+          largo ? 'embarazo-campo__input--largo' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        defaultValue={defaultValue}
+        aria-label={label}
+        inputMode={numerico ? 'numeric' : undefined}
+      />
+    </div>
+  )
+}
+
+// Campo con el selector de la maqueta (Select).
+function CampoSelect({ label, campo, opciones, datos, onCambiar }) {
+  return (
+    <div className="embarazo-campo">
+      <span className="embarazo-campo__label">{label}</span>
+      <Select
+        ariaLabel={label}
+        valor={datos[campo]}
+        opciones={opciones}
+        onChange={(valor) => onCambiar(campo, valor)}
+      />
+    </div>
+  )
+}
+
+// Barra desplegable de la sección de embarazo. "Fin de embarazo" tiene el
+// cabezal naranja y un chevron; el resto, cabezal gris con el tilde verde.
+function AcordeonEmbarazo({ titulo, tipo = 'gris', extra, abierta, onToggle, children }) {
+  const esFin = tipo === 'fin'
+
+  return (
+    <section
+      className={[
+        'embarazo-acordeon',
+        esFin ? 'embarazo-acordeon--fin' : '',
+        abierta ? 'embarazo-acordeon--abierto' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <button
+        type="button"
+        className="embarazo-acordeon__cabecera"
+        aria-expanded={abierta}
+        onClick={onToggle}
+      >
+        <span
+          className={`embarazo-acordeon__icono ${
+            esFin ? 'embarazo-acordeon__icono--chevron' : 'embarazo-acordeon__icono--check'
+          }`}
+          aria-hidden="true"
+        >
+          {esFin ? (
+            abierta ? (
+              <ChevronUp size={16} strokeWidth={2.2} />
+            ) : (
+              <ChevronDown size={16} strokeWidth={2.2} />
+            )
+          ) : (
+            <Check size={14} strokeWidth={2.6} />
+          )}
+        </span>
+
+        <span className="embarazo-acordeon__titulo">{titulo}</span>
+        {extra ? <span className="embarazo-acordeon__extra">{extra}</span> : null}
+      </button>
+
+      {abierta ? <div className="embarazo-acordeon__cuerpo">{children}</div> : null}
+    </section>
+  )
+}
 
 function Medida({ label, valor = '0,00', unidad, par = false }) {
   return (
@@ -58,8 +208,8 @@ function Medida({ label, valor = '0,00', unidad, par = false }) {
   )
 }
 
-// Pantalla "Consulta" de la Historia clínica del paciente: se abre desde el
-// menú del paciente (y desde el item Consulta).
+// Pantalla "Consulta" de la Historia clínica del paciente. Al marcar "Control
+// de embarazo" cambia al formulario de embarazo (menú y secciones propias).
 export default function ConsultaPaciente() {
   const { id } = useParams()
   const db = usarDb()
@@ -72,6 +222,9 @@ export default function ConsultaPaciente() {
     hpv: '--',
     pesquisa: 'Si',
   })
+  const [embarazo, setEmbarazo] = useState(false)
+  const [abiertas, setAbiertas] = useState({})
+  const [datosEmbarazo, setDatosEmbarazo] = useState(DATOS_EMBARAZO_INICIAL)
 
   if (!paciente) {
     return (
@@ -94,8 +247,14 @@ export default function ConsultaPaciente() {
   const cambiarControl = (campo) => (valor) =>
     setControles((previo) => ({ ...previo, [campo]: valor }))
 
+  const cambiarDatoEmbarazo = (campo, valor) =>
+    setDatosEmbarazo((previo) => ({ ...previo, [campo]: valor }))
+
+  const alternarSeccion = (clave) =>
+    setAbiertas((previo) => ({ ...previo, [clave]: !previo[clave] }))
+
   return (
-    <SampleShell paciente={paciente}>
+    <SampleShell paciente={paciente} embarazo={embarazo}>
       <div className="consulta-paciente">
         <SeccionFicha titulo="Motivos de consulta" centrada>
           <div className="consulta-motivos">
@@ -109,7 +268,11 @@ export default function ConsultaPaciente() {
                 <span>Patología</span>
               </label>
               <label className="consulta-check">
-                <input type="checkbox" />
+                <input
+                  type="checkbox"
+                  checked={embarazo}
+                  onChange={(evento) => setEmbarazo(evento.target.checked)}
+                />
                 <span>Control de embarazo</span>
               </label>
             </div>
@@ -122,6 +285,349 @@ export default function ConsultaPaciente() {
           </div>
         </SeccionFicha>
 
+        {embarazo ? (
+          <>
+            <AcordeonEmbarazo
+              titulo="Fin de embarazo"
+              tipo="fin"
+              abierta={Boolean(abiertas.fin)}
+              onToggle={() => alternarSeccion('fin')}
+            >
+              <div className="embarazo-fila">
+                <div className="embarazo-campo">
+                  <span className="embarazo-campo__label">Fecha de fin de embarazo</span>
+                  <input
+                    type="date"
+                    className="embarazo-campo__fecha"
+                    aria-label="Fecha de fin de embarazo"
+                  />
+                </div>
+              </div>
+            </AcordeonEmbarazo>
+
+            <AcordeonEmbarazo
+              titulo="Datos personales"
+              abierta={Boolean(abiertas.datos)}
+              onToggle={() => alternarSeccion('datos')}
+            >
+              <div className="embarazo-filas">
+                <div className="embarazo-fila">
+                  <CampoSelect
+                    label="Etnia"
+                    campo="etnia"
+                    opciones={OPCIONES_ETNIA}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Alfabeta"
+                    campo="alfabeta"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Estudios"
+                    campo="estudios"
+                    opciones={OPCIONES_ESTUDIOS}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoTexto
+                    label="Años en el mayor nivel"
+                    defaultValue="6"
+                    corto
+                    numerico
+                  />
+                </div>
+                <div className="embarazo-fila">
+                  <CampoSelect
+                    label="Estado civil"
+                    campo="estadoCivil"
+                    opciones={OPCIONES_ESTADO_CIVIL}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Vive sola"
+                    campo="viveSola"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                </div>
+              </div>
+            </AcordeonEmbarazo>
+
+            <AcordeonEmbarazo
+              titulo="Antecedentes familiares"
+              abierta={Boolean(abiertas.familiares)}
+              onToggle={() => alternarSeccion('familiares')}
+            >
+              <div className="embarazo-fila">
+                <CampoSelect
+                  label="Tuberculosis"
+                  campo="familiarTuberculosis"
+                  opciones={OPCIONES_SI_NO}
+                  datos={datosEmbarazo}
+                  onCambiar={cambiarDatoEmbarazo}
+                />
+                <CampoSelect
+                  label="Diabetes"
+                  campo="familiarDiabetes"
+                  opciones={OPCIONES_SI_NO}
+                  datos={datosEmbarazo}
+                  onCambiar={cambiarDatoEmbarazo}
+                />
+                <CampoSelect
+                  label="Hipertensión"
+                  campo="familiarHipertension"
+                  opciones={OPCIONES_SI_NO}
+                  datos={datosEmbarazo}
+                  onCambiar={cambiarDatoEmbarazo}
+                />
+                <CampoSelect
+                  label="Preeclampsia"
+                  campo="familiarPreeclampsia"
+                  opciones={OPCIONES_SI_NO}
+                  datos={datosEmbarazo}
+                  onCambiar={cambiarDatoEmbarazo}
+                />
+                <CampoSelect
+                  label="Eclampsia"
+                  campo="familiarEclampsia"
+                  opciones={OPCIONES_SI_NO}
+                  datos={datosEmbarazo}
+                  onCambiar={cambiarDatoEmbarazo}
+                />
+                <CampoTexto label="Otra condición médica grave" largo />
+              </div>
+            </AcordeonEmbarazo>
+
+            <AcordeonEmbarazo
+              titulo="Antecedentes personales"
+              abierta={Boolean(abiertas.personales)}
+              onToggle={() => alternarSeccion('personales')}
+            >
+              <div className="embarazo-filas">
+                <div className="embarazo-fila">
+                  <CampoSelect
+                    label="Tuberculosis"
+                    campo="personalTuberculosis"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Diabetes"
+                    campo="personalDiabetes"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Gestacional"
+                    campo="personalGestacional"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Hipertensión"
+                    campo="personalHipertension"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Preeclampsia"
+                    campo="personalPreeclampsia"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Eclampsia"
+                    campo="personalEclampsia"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                </div>
+                <div className="embarazo-fila">
+                  <CampoSelect
+                    label="Cirugía Genito-Urinaria"
+                    campo="personalCirugia"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="VIH"
+                    campo="personalVIH"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Infertilidad"
+                    campo="personalInfertilidad"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Cardiopatía"
+                    campo="personalCardiopatia"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Nefropatía"
+                    campo="personalNefropatia"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Violencia doméstica"
+                    campo="personalViolencia"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                </div>
+                <div className="embarazo-fila">
+                  <CampoTexto label="Otra condición médica grave" largo />
+                </div>
+              </div>
+            </AcordeonEmbarazo>
+
+            <AcordeonEmbarazo
+              titulo="Antecedentes obstétricos"
+              abierta={Boolean(abiertas.obstetricos)}
+              onToggle={() => alternarSeccion('obstetricos')}
+            >
+              <div className="embarazo-filas">
+                <div className="embarazo-fila">
+                  <CampoSelect
+                    label="¿Tiene gestas previas?"
+                    campo="gestasPrevias"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                </div>
+                <div className="embarazo-fila">
+                  <CampoTexto label="N° Gestas Previas" defaultValue="0" corto numerico />
+                  <CampoTexto label="Partos Vaginales" defaultValue="1" corto numerico />
+                  <CampoTexto label="Cesáreas" defaultValue="0" corto numerico />
+                  <CampoTexto label="Abortos" defaultValue="0" corto numerico />
+                </div>
+                <div className="embarazo-fila">
+                  <CampoTexto label="Embarazo Ectópico" defaultValue="0" corto numerico />
+                  <CampoTexto label="Nacidos Vivos" defaultValue="0" corto numerico />
+                  <CampoTexto label="Óbitos" defaultValue="0" corto numerico />
+                  <CampoTexto label="Viven" defaultValue="1" corto numerico />
+                </div>
+                <div className="embarazo-fila">
+                  <CampoTexto label="Muertos 1er semana" defaultValue="0" corto numerico />
+                  <CampoTexto
+                    label="Muertos después 1er semana"
+                    defaultValue="0"
+                    corto
+                    numerico
+                  />
+                </div>
+                <div className="embarazo-fila">
+                  <CampoSelect
+                    label="Parto Previo - Peso Recién Nacido"
+                    campo="partoPeso"
+                    opciones={OPCIONES_PESO_NACIDO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <CampoSelect
+                    label="Antecedentes Gemelares"
+                    campo="gemelares"
+                    opciones={OPCIONES_SI_NO}
+                    datos={datosEmbarazo}
+                    onCambiar={cambiarDatoEmbarazo}
+                  />
+                  <div className="embarazo-campo">
+                    <span className="embarazo-campo__label">Fin de Embarazo Anterior</span>
+                    <input
+                      type="date"
+                      className="embarazo-campo__fecha"
+                      defaultValue="2025-11-13"
+                      aria-label="Fin de Embarazo Anterior"
+                    />
+                  </div>
+                </div>
+              </div>
+            </AcordeonEmbarazo>
+
+            <AcordeonEmbarazo
+              titulo="Gestación actual"
+              extra={`Edad gestacional por FUM: ${GESTACION.edadGestacional}`}
+              abierta={Boolean(abiertas.gestacion)}
+              onToggle={() => alternarSeccion('gestacion')}
+            >
+              <GestacionActual />
+            </AcordeonEmbarazo>
+
+            <AcordeonEmbarazo
+              titulo="Controles / Valoraciones"
+              abierta={Boolean(abiertas.controles)}
+              onToggle={() => alternarSeccion('controles')}
+            >
+              <table className="ficha-tabla">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Profesional</th>
+                    <th>Unidad asistencial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {CONTROLES_EMBARAZO.map((control, indice) => (
+                    <tr key={`${control.fecha}-${indice}`}>
+                      <td>{control.fecha}</td>
+                      <td>{control.profesional}</td>
+                      <td>{control.unidad}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </AcordeonEmbarazo>
+
+            <AcordeonEmbarazo
+              titulo="Rutina primer trimestre (hasta 14 semanas)"
+              abierta={Boolean(abiertas.rutina1)}
+              onToggle={() => alternarSeccion('rutina1')}
+            >
+              <p className="ficha-vacio">Sin registros cargados.</p>
+            </AcordeonEmbarazo>
+
+            <AcordeonEmbarazo
+              titulo="Rutina segundo trimestre (entre 15 y 27 semanas)"
+              abierta={Boolean(abiertas.rutina2)}
+              onToggle={() => alternarSeccion('rutina2')}
+            >
+              <p className="ficha-vacio">Sin registros cargados.</p>
+            </AcordeonEmbarazo>
+
+            <AcordeonEmbarazo
+              titulo="Rutina tercer trimestre (28 semanas y más)"
+              abierta={Boolean(abiertas.rutina3)}
+              onToggle={() => alternarSeccion('rutina3')}
+            >
+              <p className="ficha-vacio">Sin registros cargados.</p>
+            </AcordeonEmbarazo>
+          </>
+        ) : null}
+
         <SeccionFicha titulo="Consulta actual e indicaciones" centrada>
           <textarea
             className="consulta-textarea"
@@ -131,90 +637,92 @@ export default function ConsultaPaciente() {
           />
         </SeccionFicha>
 
-        <SeccionFicha titulo="Otros controles" centrada>
-          <div className="consulta-controles">
-            <div className="consulta-campo">
-              <span className="consulta-campo__label">PAP</span>
-              <Select
-                ariaLabel="PAP"
-                valor={controles.pap}
-                opciones={OPCIONES_VIGENCIA}
-                onChange={cambiarControl('pap')}
-              />
-            </div>
-            <div className="consulta-campo">
-              <span className="consulta-campo__label">Realizado</span>
-              <input
-                type="date"
-                className="consulta-fecha"
-                defaultValue="2028-07-28"
-                aria-label="PAP realizado"
-              />
-            </div>
-
-            <div className="consulta-campo">
-              <span className="consulta-campo__label">Mamografía</span>
-              <Select
-                ariaLabel="Mamografía"
-                valor={controles.mamografia}
-                opciones={OPCIONES_VIGENCIA}
-                onChange={cambiarControl('mamografia')}
-              />
-            </div>
-            <div className="consulta-campo">
-              <span className="consulta-campo__label">Realizada</span>
-              <input
-                type="date"
-                className="consulta-fecha"
-                defaultValue="2028-07-29"
-                aria-label="Mamografía realizada"
-              />
-            </div>
-
-            <div className="consulta-campo">
-              <span className="consulta-campo__label">Creatinina</span>
-              <Select
-                ariaLabel="Creatinina"
-                valor={controles.creatinina}
-                opciones={OPCIONES_CONTROL}
-                onChange={cambiarControl('creatinina')}
-              />
-            </div>
-
-            <div className="consulta-campo">
-              <span className="consulta-campo__label">HPV</span>
-              <Select
-                ariaLabel="HPV"
-                valor={controles.hpv}
-                opciones={OPCIONES_CONTROL}
-                onChange={cambiarControl('hpv')}
-              />
-            </div>
-
-            <fieldset className="consulta-pesquisa">
-              <legend>Pesquisa Violencia Doméstica</legend>
-              <div className="consulta-pesquisa__fila">
-                <div className="consulta-campo">
-                  <span className="consulta-campo__label">Realizada</span>
-                  <Select
-                    ariaLabel="Pesquisa realizada"
-                    valor={controles.pesquisa}
-                    opciones={OPCIONES_SI_NO}
-                    onChange={cambiarControl('pesquisa')}
-                  />
-                </div>
-                <input
-                  type="text"
-                  className="consulta-pesquisa__input"
-                  aria-label="Detalle de la pesquisa"
+        {!embarazo ? (
+          <SeccionFicha titulo="Otros controles" centrada>
+            <div className="consulta-controles">
+              <div className="consulta-campo">
+                <span className="consulta-campo__label">PAP</span>
+                <Select
+                  ariaLabel="PAP"
+                  valor={controles.pap}
+                  opciones={OPCIONES_VIGENCIA}
+                  onChange={cambiarControl('pap')}
                 />
               </div>
-            </fieldset>
-          </div>
-        </SeccionFicha>
+              <div className="consulta-campo">
+                <span className="consulta-campo__label">Realizado</span>
+                <input
+                  type="date"
+                  className="consulta-fecha"
+                  defaultValue="2028-07-28"
+                  aria-label="PAP realizado"
+                />
+              </div>
+
+              <div className="consulta-campo">
+                <span className="consulta-campo__label">Mamografía</span>
+                <Select
+                  ariaLabel="Mamografía"
+                  valor={controles.mamografia}
+                  opciones={OPCIONES_VIGENCIA}
+                  onChange={cambiarControl('mamografia')}
+                />
+              </div>
+              <div className="consulta-campo">
+                <span className="consulta-campo__label">Realizada</span>
+                <input
+                  type="date"
+                  className="consulta-fecha"
+                  defaultValue="2028-07-29"
+                  aria-label="Mamografía realizada"
+                />
+              </div>
+
+              <div className="consulta-campo">
+                <span className="consulta-campo__label">Creatinina</span>
+                <Select
+                  ariaLabel="Creatinina"
+                  valor={controles.creatinina}
+                  opciones={OPCIONES_CONTROL}
+                  onChange={cambiarControl('creatinina')}
+                />
+              </div>
+
+              <div className="consulta-campo">
+                <span className="consulta-campo__label">HPV</span>
+                <Select
+                  ariaLabel="HPV"
+                  valor={controles.hpv}
+                  opciones={OPCIONES_CONTROL}
+                  onChange={cambiarControl('hpv')}
+                />
+              </div>
+
+              <fieldset className="consulta-pesquisa">
+                <legend>Pesquisa Violencia Doméstica</legend>
+                <div className="consulta-pesquisa__fila">
+                  <div className="consulta-campo">
+                    <span className="consulta-campo__label">Realizada</span>
+                    <Select
+                      ariaLabel="Pesquisa realizada"
+                      valor={controles.pesquisa}
+                      opciones={OPCIONES_SI_NO}
+                      onChange={cambiarControl('pesquisa')}
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    className="consulta-pesquisa__input"
+                    aria-label="Detalle de la pesquisa"
+                  />
+                </div>
+              </fieldset>
+            </div>
+          </SeccionFicha>
+        ) : null}
 
         <SeccionFicha
-          titulo="Examen físico y valoraciones"
+          titulo={embarazo ? 'Examen físico' : 'Examen físico y valoraciones'}
           centrada
           accion={
             <button type="button" className="ficha-seccion__accion">
@@ -239,7 +747,11 @@ export default function ConsultaPaciente() {
             <textarea
               className="consulta-examen__obs"
               rows={5}
-              placeholder="Ingrese sus observaciones..."
+              placeholder={
+                embarazo
+                  ? 'Ingrese aquí signos de alarma, exámenes y tratamientos...'
+                  : 'Ingrese sus observaciones...'
+              }
               aria-label="Observaciones del examen físico"
             />
           </div>

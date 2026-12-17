@@ -6,13 +6,13 @@ import {
   ChevronRight,
   FolderUser,
   House,
-  Info,
   Search,
   TriangleAlert,
   Users,
 } from 'lucide-react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import SeccionFicha from '../../components/agenda/SeccionFicha.jsx'
+import GestacionActual from '../../components/agenda/GestacionActual.jsx'
 import { usarDb } from '../../store/db.js'
 import {
   ANTECEDENTES_FAMILIARES,
@@ -139,43 +139,7 @@ export default function HistoriaPaciente() {
             className="ficha-seccion--ancho"
             extra={`Edad gestacional por FUM: ${GESTACION.edadGestacional}`}
           >
-            <div className="ficha-gestacion">
-              <div className="ficha-gestacion__cuerpo">
-                <div className="ficha-datos">
-                  <Dato label="Peso anterior">
-                    {GESTACION.pesoAnterior} <small>Kg</small>
-                  </Dato>
-                  <Dato label="Talla">
-                    {GESTACION.talla} <small>Cm</small>
-                  </Dato>
-                  <Dato label="Embarazo planeado">{GESTACION.embarazoPlaneado}</Dato>
-                  <Dato label="FUM">{GESTACION.fum}</Dato>
-                  <Dato label="FPP por FUM">{GESTACION.fpp}</Dato>
-                  <Dato label="Edad gestacional por FUM" ancho>
-                    {GESTACION.semanas} <small>semanas</small> + {GESTACION.dias}{' '}
-                    <small>días</small>
-                  </Dato>
-                </div>
-
-                <aside className="ficha-gestacion__nota">
-                  <Info size={16} strokeWidth={2} aria-hidden="true" />
-                  <p>
-                    Fecha probable de parto se calcula a partir de la FUM mediante la regla de
-                    Wahl
-                  </p>
-                  <p>“FUM + 1 año + 10 días y después se restan 3 meses”</p>
-                </aside>
-              </div>
-
-              <fieldset className="ficha-confirmado">
-                <legend>Confirmado por</legend>
-                <div className="ficha-confirmado__contenido">
-                  <span>{GESTACION.confirmadoPor}</span>
-                  <strong>{GESTACION.confirmado}</strong>
-                </div>
-              </fieldset>
-            </div>
-          </SeccionFicha>
+            <GestacionActual /></SeccionFicha>
 
           <SeccionFicha
             titulo="Controles de embarazo"

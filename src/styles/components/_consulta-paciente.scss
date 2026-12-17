@@ -355,3 +355,122 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* ---------- Secciones desplegables del control de embarazo ---------- */
+.embarazo-acordeon {
+    background-color: #ffffff;
+    border-radius: 6px;
+
+    &__cabecera {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        min-height: 4.2rem;
+        padding: 0.6rem 1rem;
+        border: none;
+        border-radius: 6px;
+        background-color: #bdbdbd;
+        color: #1e88c8;
+        font-family: var.$font-main;
+        font-size: 1.35rem;
+        font-weight: var.$fw-medium;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    &__titulo {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__extra {
+        flex-shrink: 0;
+        color: #1e3a5f;
+        font-size: 1.15rem;
+        font-weight: var.$fw-semibold;
+    }
+
+    &__icono {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &--check {
+            background-color: #2ecc71;
+            color: #ffffff;
+        }
+
+        &--chevron {
+            background-color: #ffffff;
+            color: #159fdb;
+        }
+    }
+
+    &__cuerpo {
+        padding: 1rem 1.2rem 1.2rem;
+        background-color: #ffffff;
+        border-radius: 0 0 6px 6px;
+    }
+
+    &--fin .embarazo-acordeon__cabecera {
+        background-color: #f5a623;
+        color: #ffffff;
+    }
+
+    &--abierto .embarazo-acordeon__cabecera {
+        border-radius: 6px 6px 0 0;
+    }
+}
+
+.embarazo-filas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.embarazo-fila {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.6rem;
+}
+
+.embarazo-campo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    &__label {
+        white-space: nowrap;
+        font-family: var.$font-main;
+        font-size: 1.2rem;
+        color: #2c3e50;
+    }
+
+    &__input {
+        width: 12rem;
+        padding: 0.35rem 0.6rem;
+
+        &--corto {
+            width: 6rem;
+            text-align: center;
+        }
+
+        &--largo {
+            width: 22rem;
+        }
+    }
+
+    &__fecha {
+        width: 13rem;
+    }
+
+    .custom-select-wrapper {
+        width: 11rem;
+    }
+}
