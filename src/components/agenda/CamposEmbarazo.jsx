@@ -2,7 +2,14 @@ import Select from '../ui/Select.jsx'
 
 // Campos reutilizables de los formularios de embarazo (Historia clínica).
 
-export function CampoTexto({ label, defaultValue = '', corto = false, largo = false, numerico = false }) {
+export function CampoTexto({
+  label,
+  defaultValue = '',
+  corto = false,
+  largo = false,
+  numerico = false,
+  unidad,
+}) {
   return (
     <div className="embarazo-campo">
       <span className="embarazo-campo__label">{label}</span>
@@ -19,6 +26,7 @@ export function CampoTexto({ label, defaultValue = '', corto = false, largo = fa
         aria-label={label}
         inputMode={numerico ? 'numeric' : undefined}
       />
+      {unidad ? <span className="embarazo-campo__unidad">{unidad}</span> : null}
     </div>
   )
 }
@@ -47,6 +55,15 @@ export function CampoFecha({ label, defaultValue = '' }) {
         defaultValue={defaultValue}
         aria-label={label}
       />
+    </div>
+  )
+}
+
+export function CampoValor({ label, children }) {
+  return (
+    <div className="embarazo-campo">
+      <span className="embarazo-campo__label">{label}</span>
+      <span className="embarazo-campo__valor">{children}</span>
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { Info } from 'lucide-react'
 import { GESTACION } from '../../data/resumenClinico.js'
+import { edadGestacionalPorFum, fppPorFum } from '../../lib/embarazo.js'
 
 function Dato({ label, ancho = false, children }) {
   return (
@@ -10,9 +11,11 @@ function Dato({ label, ancho = false, children }) {
   )
 }
 
-// Contenido de "Gestación actual", compartido por el Resumen del paciente y
-// la sección desplegable de la pantalla de Consulta.
+// Contenido de "Gestación actual" que se muestra en el Resumen del paciente.
 export default function GestacionActual() {
+  const edad = edadGestacionalPorFum(GESTACION.fum)
+  const fpp = fppPorFum(GESTACION.fum)
+
   return (
     <div className="ficha-gestacion">
       <div className="ficha-gestacion__cuerpo">
@@ -25,9 +28,9 @@ export default function GestacionActual() {
           </Dato>
           <Dato label="Embarazo planeado">{GESTACION.embarazoPlaneado}</Dato>
           <Dato label="FUM">{GESTACION.fum}</Dato>
-          <Dato label="FPP por FUM">{GESTACION.fpp}</Dato>
+          <Dato label="FPP por FUM">{fpp}</Dato>
           <Dato label="Edad gestacional por FUM" ancho>
-            {GESTACION.semanas} <small>semanas</small> + {GESTACION.dias}{' '}
+            {edad.semanas} <small>semanas</small> + {edad.dias}{' '}
             <small>días</small>
           </Dato>
         </div>

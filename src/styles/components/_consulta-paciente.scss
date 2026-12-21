@@ -652,3 +652,45 @@
         white-space: nowrap;
     }
 }
+
+/* ---------- Gestación actual (formulario de Consulta) ---------- */
+.embarazo-campo__unidad {
+    color: #4b5563;
+    font-size: 1.05rem;
+}
+
+.embarazo-campo__valor {
+    font-family: var.$font-main;
+    font-size: 1.2rem;
+    font-weight: var.$fw-semibold;
+    color: #333333;
+}
+
+.gestacion-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.gestacion-form__campos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.gestacion-form__fila {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 2.4rem;
+}
+
+.gestacion-form__confirmado {
+    .ficha-confirmado__contenido {
+        justify-content: flex-start;
+        gap: 1rem;
+    }
+
+    .custom-select-wrapper {
+        width: 9rem;
+    }
+}

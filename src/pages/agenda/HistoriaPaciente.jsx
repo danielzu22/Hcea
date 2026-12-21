@@ -14,6 +14,7 @@ import SampleShell from '../../components/layout/SampleShell.jsx'
 import SeccionFicha from '../../components/agenda/SeccionFicha.jsx'
 import GestacionActual from '../../components/agenda/GestacionActual.jsx'
 import { usarDb } from '../../store/db.js'
+import { edadGestacionalPorFum } from '../../lib/embarazo.js'
 import {
   ANTECEDENTES_FAMILIARES,
   ANTECEDENTES_PERSONALES,
@@ -137,7 +138,7 @@ export default function HistoriaPaciente() {
             Icono={Baby}
             tono="azul"
             className="ficha-seccion--ancho"
-            extra={`Edad gestacional por FUM: ${GESTACION.edadGestacional}`}
+            extra={`Edad gestacional por FUM: ${edadGestacionalPorFum(GESTACION.fum).texto}`}
           >
             <GestacionActual /></SeccionFicha>
 

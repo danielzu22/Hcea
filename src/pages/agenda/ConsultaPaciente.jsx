@@ -14,12 +14,13 @@ import {
 } from 'lucide-react'
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import SeccionFicha from '../../components/agenda/SeccionFicha.jsx'
-import GestacionActual from '../../components/agenda/GestacionActual.jsx'
+import GestacionActualForm from '../../components/agenda/GestacionActualForm.jsx'
 import ControlesValoraciones from '../../components/agenda/ControlesValoraciones.jsx'
 import RutinaTrimestre from '../../components/agenda/RutinaTrimestre.jsx'
 import AptitudFisica from '../../components/agenda/AptitudFisica.jsx'
 import Select from '../../components/ui/Select.jsx'
 import { usarDb } from '../../store/db.js'
+import { edadGestacionalPorFum, fumAISO } from '../../lib/embarazo.js'
 import { GESTACION, PROBLEMAS_ACTIVOS } from '../../data/resumenClinico.js'
 
 const OPCIONES_VIGENCIA = [
@@ -216,6 +217,7 @@ export default function ConsultaPaciente() {
   const [controlSalud, setControlSalud] = useState(false)
   const [abiertas, setAbiertas] = useState({})
   const [datosEmbarazo, setDatosEmbarazo] = useState(DATOS_EMBARAZO_INICIAL)
+  const [fumGestacion, setFumGestacion] = useState(() => fumAISO(GESTACION.fum))
 
   if (!paciente) {
     return (
@@ -587,11 +589,14 @@ export default function ConsultaPaciente() {
 
             <AcordeonEmbarazo
               titulo="Gestación actual"
-              extra={`Edad gestacional por FUM: ${GESTACION.edadGestacional}`}
+              extra={`Edad gestacional por FUM: ${edadGestacionalPorFum(fumGestacion).texto}`}
               abierta={Boolean(abiertas.gestacion)}
               onToggle={() => alternarSeccion('gestacion')}
             >
-              <GestacionActual />
+              <GestacionActualForm
+                fum={fumGestacion}
+                onCambiarFum={setFumGestacion}
+              />
             </AcordeonEmbarazo>
 
             <AcordeonEmbarazo

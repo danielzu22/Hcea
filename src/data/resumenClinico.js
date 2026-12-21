@@ -38,10 +38,10 @@ export const GESTACION = {
   fum: '01/09/2026',
   fpp: '11/06/2027',
   semanas: '15',
-  dias: '2',
-  edadGestacional: '15 semanas + 2 días',
+  dias: '6',
+  edadGestacional: '15 semanas + 6 días',
   confirmadoPor:
-    'Realizar cálculo de FPP y de edad gestacional por fecha de primer ecografía (Ecografía < a 20 semanas (En función del diámetro biparietal))',
+    'Realizar cálculo de FPP y de edad gestacional por fecha de primer ecografía(Ecografía < a 20 semanas (En función del diámetro biparietal)',
   confirmado: 'No',
 }
 
