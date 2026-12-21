@@ -257,9 +257,8 @@ export default function ConsultaPaciente() {
                   type="checkbox"
                   checked={controlSalud}
                   onChange={(evento) => {
-                    const activo = evento.target.checked
-                    setControlSalud(activo)
-                    if (!activo) setEmbarazo(false)
+                    setControlSalud(evento.target.checked)
+                    setEmbarazo(false)
                   }}
                 />
                 <span>Control de salud</span>
@@ -268,9 +267,23 @@ export default function ConsultaPaciente() {
                 <input type="checkbox" />
                 <span>Patología</span>
               </label>
+              {embarazo ? (
+                <label className="consulta-check">
+                  <input
+                    type="checkbox"
+                    checked={embarazo}
+                    onChange={(evento) => {
+                      const activo = evento.target.checked
+                      setEmbarazo(activo)
+                      if (activo) setControlSalud(false)
+                    }}
+                  />
+                  <span>Control de embarazo</span>
+                </label>
+              ) : null}
             </div>
 
-            {controlSalud ? (
+            {controlSalud && !embarazo ? (
               <label className="consulta-embarazo-aviso">
                 <span className="consulta-embarazo-aviso__icono" aria-hidden="true">
                   <Baby size={42} strokeWidth={1.7} />
@@ -283,7 +296,11 @@ export default function ConsultaPaciente() {
                   <input
                     type="checkbox"
                     checked={embarazo}
-                    onChange={(evento) => setEmbarazo(evento.target.checked)}
+                    onChange={(evento) => {
+                      const activo = evento.target.checked
+                      setEmbarazo(activo)
+                      if (activo) setControlSalud(false)
+                    }}
                     aria-label="¿La consulta corresponde a un control de embarazo?"
                   />
                   <Check size={15} strokeWidth={3} aria-hidden="true" />

@@ -104,7 +104,6 @@
     width: 100%;
     margin: 0.2rem 0;
     padding: 1rem 1.4rem;
-    border: 2px solid #1e8ec9;
     border-radius: 10px;
     background-color: #d9f2fd;
     color: #0b1730;
@@ -166,8 +165,8 @@
         }
 
         &--activo {
-            border-color: #159fdb;
-            background-color: #159fdb;
+            border-color: #003ca5;
+            background-color: #003ca5;
 
             svg {
                 opacity: 1;
@@ -175,7 +174,7 @@
         }
 
         &:focus-within {
-            outline: 2px solid #159fdb;
+            outline: 2px solid #003ca5;
             outline-offset: 2px;
         }
     }
