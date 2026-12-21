@@ -582,3 +582,73 @@
         width: 11rem;
     }
 }
+
+/* ---------- Formularios de embarazo (Rutinas / Controles) ---------- */
+.embarazo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.embarazo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    &__titulo {
+        margin: 0;
+        font-family: var.$font-main;
+        font-size: 1.2rem;
+        font-weight: var.$fw-semibold;
+        color: #1e4f7a;
+    }
+}
+
+.embarazo-campo--bloque {
+    flex: 1 1 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+}
+
+.embarazo-campo__textarea {
+    width: 100%;
+    min-height: 7rem;
+    resize: vertical;
+}
+
+/* Diagnósticos de la consulta actual */
+.consulta-diagnostico-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem 0.8rem 0.8rem;
+    min-height: 4rem;
+}
+
+.consulta-diagnostico {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.55rem 0.4rem;
+    font-family: var.$font-main;
+    font-size: 1.15rem;
+    color: #333333;
+    border-bottom: 1px solid #eef3fa;
+
+    &__nombre {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__tipo {
+        color: #64748b;
+        font-size: 1.05rem;
+    }
+
+    &__fecha {
+        color: #64748b;
+        font-size: 1.05rem;
+        white-space: nowrap;
+    }
+}

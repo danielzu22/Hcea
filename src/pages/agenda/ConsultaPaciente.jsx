@@ -15,13 +15,12 @@ import {
 import SampleShell from '../../components/layout/SampleShell.jsx'
 import SeccionFicha from '../../components/agenda/SeccionFicha.jsx'
 import GestacionActual from '../../components/agenda/GestacionActual.jsx'
+import ControlesValoraciones from '../../components/agenda/ControlesValoraciones.jsx'
+import RutinaTrimestre from '../../components/agenda/RutinaTrimestre.jsx'
+import AptitudFisica from '../../components/agenda/AptitudFisica.jsx'
 import Select from '../../components/ui/Select.jsx'
 import { usarDb } from '../../store/db.js'
-import {
-  CONTROLES_EMBARAZO,
-  GESTACION,
-  PROBLEMAS_ACTIVOS,
-} from '../../data/resumenClinico.js'
+import { GESTACION, PROBLEMAS_ACTIVOS } from '../../data/resumenClinico.js'
 
 const OPCIONES_VIGENCIA = [
   { value: 'Vigente', label: 'Vigente' },
@@ -600,24 +599,7 @@ export default function ConsultaPaciente() {
               abierta={Boolean(abiertas.controles)}
               onToggle={() => alternarSeccion('controles')}
             >
-              <table className="ficha-tabla">
-                <thead>
-                  <tr>
-                    <th>Fecha</th>
-                    <th>Profesional</th>
-                    <th>Unidad asistencial</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {CONTROLES_EMBARAZO.map((control, indice) => (
-                    <tr key={`${control.fecha}-${indice}`}>
-                      <td>{control.fecha}</td>
-                      <td>{control.profesional}</td>
-                      <td>{control.unidad}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <ControlesValoraciones />
             </AcordeonEmbarazo>
 
             <AcordeonEmbarazo
@@ -625,7 +607,7 @@ export default function ConsultaPaciente() {
               abierta={Boolean(abiertas.rutina1)}
               onToggle={() => alternarSeccion('rutina1')}
             >
-              <p className="ficha-vacio">Sin registros cargados.</p>
+              <RutinaTrimestre trimestre="primero" />
             </AcordeonEmbarazo>
 
             <AcordeonEmbarazo
@@ -633,7 +615,7 @@ export default function ConsultaPaciente() {
               abierta={Boolean(abiertas.rutina2)}
               onToggle={() => alternarSeccion('rutina2')}
             >
-              <p className="ficha-vacio">Sin registros cargados.</p>
+              <RutinaTrimestre trimestre="segundo" />
             </AcordeonEmbarazo>
 
             <AcordeonEmbarazo
@@ -641,7 +623,7 @@ export default function ConsultaPaciente() {
               abierta={Boolean(abiertas.rutina3)}
               onToggle={() => alternarSeccion('rutina3')}
             >
-              <p className="ficha-vacio">Sin registros cargados.</p>
+              <RutinaTrimestre trimestre="tercero" />
             </AcordeonEmbarazo>
           </>
         ) : null}
@@ -823,9 +805,23 @@ export default function ConsultaPaciente() {
                   </button>
                 </div>
               </header>
+
+              <ul className="consulta-diagnostico-lista">
+                <li className="consulta-diagnostico">
+                  <span className="consulta-diagnostico__nombre">DIABETES TIPO1</span>
+                  <span className="consulta-diagnostico__tipo">Presuntivo</span>
+                  <span className="consulta-diagnostico__fecha">21/12/26</span>
+                </li>
+              </ul>
             </div>
           </div>
         </SeccionFicha>
+
+        {embarazo ? (
+          <SeccionFicha titulo="Aptitud física" centrada>
+            <AptitudFisica edad={paciente.edad} />
+          </SeccionFicha>
+        ) : null}
 
         <p className="consulta-ficha__ayuda">
           Mesa de ayuda | Tel.: 2705 3912 - email: mesadeayuda@asse.com.uy
